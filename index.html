@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK Dev Studio — Shahzaib Khan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════
+   ROOT & THEME
+══════════════════════════════════════ */
+:root {
+  --ink: #08090c;
+  --ink2: #12141a;
+  --ink3: #1a1d26;
+  --surface: #1e2230;
+  --surface2: #252938;
+  --line: rgba(255,255,255,0.07);
+  --line2: rgba(255,255,255,0.12);
+  --lime: #c6f135;
+  --lime2: #d8ff4a;
+  --lime-dim: rgba(198,241,53,0.1);
+  --lime-glow: rgba(198,241,53,0.18);
+  --white: #f0f2f7;
+  --muted: #6b7394;
+  --muted2: #9aa0bd;
+  --orange: #ff6c3e;
+  --blue: #4d9fff;
+  --purple: #a855f7;
+  --r: 0.75rem;
+  --r2: 1.25rem;
+  --r3: 2rem;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+
+body {
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+  cursor: none;
+}
+
+/* custom cursor */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--lime);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--lime);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.12s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--lime);border-radius:2px;}
+
+/* ══════════════════════════════════════
+   NOISE + GRAIN OVERLAY
+══════════════════════════════════════ */
+body::after {
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9998;
+  opacity:0.6;
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 3.5rem;
+  mix-blend-mode: normal;
+}
+
+nav::before {
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(8,9,12,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(0px);
+  pointer-events:none;
+}
+
+.nav-brand {
+  position:relative;z-index:1;
+  font-family:'Syne',sans-serif;
+  font-size:1.15rem;
+  font-weight:800;
+  color:var(--white);
+  text-decoration:none;
+  letter-spacing:0.02em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+
+.nav-brand .logo-badge {
+  background:var(--lime);
+  color:var(--ink);
+  font-size:0.65rem;
+  font-weight:800;
+  padding:0.15rem 0.45rem;
+  border-radius:4px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+
+.nav-links {
+  position:relative;z-index:1;
+  display:flex;gap:2.5rem;list-style:none;
+}
+
+.nav-links a {
+  color:var(--muted2);
+  text-decoration:none;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:0.04em;
+  transition:color 0.2s;
+  position:relative;
+}
+
+.nav-links a:hover{color:var(--white);}
+
+.nav-hire {
+  position:relative;z-index:1;
+  background:var(--lime);
+  color:var(--ink) !important;
+  padding:0.55rem 1.4rem;
+  border-radius:100px;
+  font-weight:700;
+  font-size:0.82rem;
+  letter-spacing:0.04em;
+  text-decoration:none;
+  transition:background 0.2s, transform 0.2s, box-shadow 0.2s;
+  display:inline-block;
+}
+
+.nav-hire:hover {
+  background:var(--lime2);
+  transform:translateY(-1px);
+  box-shadow:0 6px 30px rgba(198,241,53,0.25);
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#hero {
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 3.5rem 4rem;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Hero background — abstract code art */
+.hero-bg {
+  position:absolute;inset:0;
+  display:grid;
+  grid-template-columns:repeat(20,1fr);
+  grid-template-rows:repeat(20,1fr);
+  opacity:0.06;
+  z-index:0;
+  pointer-events:none;
+}
+
+.hero-bg span {
+  font-family:'Cabinet Grotesk',monospace;
+  font-size:0.55rem;
+  color:var(--lime);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+/* big animated circle */
+.hero-orb {
+  position:absolute;
+  top:-20%; right:-10%;
+  width:700px; height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, rgba(198,241,53,0.07), rgba(77,159,255,0.04) 50%, transparent 70%);
+  animation:orbPulse 8s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes orbPulse {
+  0%,100%{transform:scale(1) rotate(0deg);}
+  50%{transform:scale(1.05) rotate(5deg);}
+}
+
+.hero-orb2 {
+  position:absolute;
+  bottom:-15%; left:-5%;
+  width:500px; height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(168,85,247,0.06), transparent 70%);
+  animation:orbPulse 10s ease-in-out infinite reverse;
+  pointer-events:none;
+}
+
+.hero-content {position:relative;z-index:1;}
+
+.hero-eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:0.6rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--line2);
+  padding:0.35rem 0.9rem;
+  border-radius:100px;
+  font-size:0.78rem;
+  color:var(--muted2);
+  letter-spacing:0.05em;
+  margin-bottom:2rem;
+}
+
+.hero-eyebrow .dot {
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 8px var(--lime);
+  animation:pulseDot 2s infinite;
+}
+
+@keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.hero-headline {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(4rem,9vw,8.5rem);
+  font-weight:800;
+  line-height:0.95;
+  letter-spacing:-0.03em;
+  margin-bottom:0;
+}
+
+.hero-headline .line1 {color:var(--white);}
+.hero-headline .line2 {
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
+  color:transparent;
+  display:block;
+}
+
+.hero-headline .line3 {
+  color:var(--lime);
+  display:block;
+  font-style:italic;
+  font-family:'Instrument Serif',serif;
+  font-weight:400;
+  font-size:0.65em;
+  letter-spacing:0;
+  line-height:1.2;
+}
+
+.hero-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-top:3.5rem;
+  padding-top:2rem;
+  border-top:1px solid var(--line);
+  gap:2rem;
+}
+
+.hero-desc {
+  color:var(--muted2);
+  font-size:1rem;
+  line-height:1.7;
+  max-width:480px;
+  font-weight:400;
+}
+
+.hero-desc strong{color:var(--white);font-weight:500;}
+
+.hero-actions {
+  display:flex;
+  gap:1rem;
+  flex-shrink:0;
+}
+
+.btn-lime {
+  background:var(--lime);
+  color:var(--ink);
+  padding:0.9rem 2.2rem;
+  border-radius:100px;
+  font-weight:700;
+  font-size:0.88rem;
+  letter-spacing:0.03em;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.5rem;
+  transition:all 0.25s;
+  box-shadow:0 0 40px rgba(198,241,53,0);
+  border:none;cursor:pointer;
+}
+
+.btn-lime:hover{
+  background:var(--lime2);
+  transform:translateY(-3px);
+  box-shadow:0 12px 50px rgba(198,241,53,0.3);
+}
+
+.btn-ghost {
+  background:transparent;
+  color:var(--white);
+  padding:0.9rem 2.2rem;
+  border-radius:100px;
+  font-weight:500;
+  font-size:0.88rem;
+  letter-spacing:0.03em;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid var(--line2);
+  transition:all 0.25s;
+}
+
+.btn-ghost:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.04);}
+
+/* scroll indicator */
+.scroll-hint {
+  position:absolute;
+  bottom:2rem;left:3.5rem;
+  display:flex;align-items:center;gap:0.8rem;
+  color:var(--muted);
+  font-size:0.72rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  z-index:1;
+}
+
+.scroll-line {
+  width:40px;height:1px;
+  background:var(--muted);
+  position:relative;overflow:hidden;
+}
+
+.scroll-line::after {
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:100%;height:100%;
+  background:var(--lime);
+  animation:scrollAnim 2s ease-in-out infinite;
+}
+
+@keyframes scrollAnim{0%{left:-100%;}100%{left:100%;}}
+
+/* ══════════════════════════════════════
+   MARQUEE TICKER
+══════════════════════════════════════ */
+.ticker {
+  background:var(--lime);
+  padding:0.9rem 0;
+  overflow:hidden;
+  white-space:nowrap;
+  border-top:1px solid rgba(198,241,53,0.3);
+  border-bottom:1px solid rgba(198,241,53,0.3);
+}
+
+.ticker-inner {
+  display:inline-flex;
+  animation:ticker 25s linear infinite;
+}
+
+.ticker-item {
+  font-family:'Syne',sans-serif;
+  font-size:0.8rem;
+  font-weight:700;
+  color:var(--ink);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  padding:0 2.5rem;
+  display:inline-flex;align-items:center;gap:2rem;
+}
+
+.ticker-item::after {
+  content:'★';
+  font-size:0.6rem;
+  opacity:0.5;
+}
+
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ══════════════════════════════════════
+   ABOUT
+══════════════════════════════════════ */
+#about {
+  padding:7rem 3.5rem;
+  position:relative;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:center;
+}
+
+.about-visual {
+  position:relative;
+}
+
+.about-avatar-box {
+  width:100%;
+  aspect-ratio:4/5;
+  background:var(--ink3);
+  border-radius:2rem;
+  border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+.about-avatar-box::before {
+  content:'';
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(198,241,53,0.07) 60deg, transparent 120deg, rgba(77,159,255,0.05) 200deg, transparent 260deg);
+  animation:spinGrad 12s linear infinite;
+}
+
+@keyframes spinGrad{to{transform:rotate(360deg);}}
+
+.avatar-initials {
+  position:relative;z-index:1;
+  font-family:'Syne',sans-serif;
+  font-size:8rem;
+  font-weight:800;
+  color:var(--lime);
+  opacity:0.9;
+  letter-spacing:-0.05em;
+  text-shadow:0 0 80px rgba(198,241,53,0.3);
+}
+
+.about-stat-card {
+  position:absolute;
+  background:var(--ink2);
+  border:1px solid var(--line2);
+  border-radius:1rem;
+  padding:1.25rem 1.5rem;
+  backdrop-filter:blur(20px);
+}
+
+.about-stat-card.card-1 {
+  bottom:-2rem; right:-2rem;
+  width:200px;
+}
+
+.about-stat-card.card-2 {
+  top:-1.5rem; left:-1.5rem;
+  width:180px;
+}
+
+.stat-big {
+  font-family:'Syne',sans-serif;
+  font-size:2.5rem;
+  font-weight:800;
+  color:var(--lime);
+  line-height:1;
+  margin-bottom:0.2rem;
+}
+
+.stat-small-label {
+  font-size:0.75rem;
+  color:var(--muted);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+
+.about-content {}
+
+.section-tag {
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--lime);
+  margin-bottom:1.25rem;
+}
+
+.section-tag::before{
+  content:'';
+  width:24px;height:1.5px;
+  background:var(--lime);
+}
+
+.about-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,4vw,3.8rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.025em;
+  margin-bottom:1.75rem;
+  color:var(--white);
+}
+
+.about-title em {
+  font-family:'Instrument Serif',serif;
+  font-style:italic;
+  font-weight:400;
+  color:var(--lime);
+}
+
+.about-body {
+  color:var(--muted2);
+  font-size:1rem;
+  line-height:1.8;
+  margin-bottom:2.5rem;
+  font-weight:400;
+}
+
+.about-body strong{color:var(--white);font-weight:500;}
+
+.platform-row {
+  display:flex;gap:0.75rem;flex-wrap:wrap;
+  margin-bottom:2.5rem;
+}
+
+.platform-chip {
+  background:var(--surface);
+  border:1px solid var(--line2);
+  color:var(--muted2);
+  padding:0.4rem 1rem;
+  border-radius:100px;
+  font-size:0.8rem;
+  font-weight:500;
+  transition:all 0.2s;
+}
+
+.platform-chip.active {
+  background:var(--lime-dim);
+  border-color:rgba(198,241,53,0.35);
+  color:var(--lime);
+}
+
+/* ══════════════════════════════════════
+   SKILLS
+══════════════════════════════════════ */
+#skills {
+  padding:6rem 3.5rem;
+  background:var(--ink2);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.skills-header {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:end;
+  margin-bottom:4rem;
+}
+
+.skills-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,4vw,3.8rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.025em;
+}
+
+.skills-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+
+.skills-intro {
+  color:var(--muted2);
+  font-size:0.95rem;
+  line-height:1.75;
+  font-weight:400;
+}
+
+.skills-bento {
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  grid-template-rows:auto auto;
+  gap:1rem;
+}
+
+.skill-tile {
+  background:var(--ink3);
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  padding:2rem;
+  transition:border-color 0.3s, transform 0.3s, background 0.3s;
+  position:relative;overflow:hidden;
+}
+
+.skill-tile::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:var(--lime);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.4s;
+}
+
+.skill-tile:hover {
+  border-color:var(--line2);
+  transform:translateY(-4px);
+  background:var(--surface);
+}
+
+.skill-tile:hover::before{transform:scaleX(1);}
+
+.skill-tile.wide {grid-column:span 2;}
+.skill-tile.tall {grid-row:span 2;}
+
+.tile-icon {
+  font-size:1.5rem;
+  margin-bottom:1rem;
+  display:block;
+}
+
+.tile-name {
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;
+  font-weight:700;
+  color:var(--white);
+  margin-bottom:0.75rem;
+}
+
+.tile-tags {
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+}
+
+.tile-tag {
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--line);
+  color:var(--muted2);
+  padding:0.2rem 0.6rem;
+  border-radius:4px;
+  font-size:0.72rem;
+  font-weight:500;
+  letter-spacing:0.03em;
+}
+
+.tile-tag.lime {
+  background:var(--lime-dim);
+  border-color:rgba(198,241,53,0.25);
+  color:var(--lime);
+}
+
+.tile-tag.blue {
+  background:rgba(77,159,255,0.08);
+  border-color:rgba(77,159,255,0.2);
+  color:var(--blue);
+}
+
+.tile-tag.orange {
+  background:rgba(255,108,62,0.08);
+  border-color:rgba(255,108,62,0.2);
+  color:var(--orange);
+}
+
+.tile-tag.purple {
+  background:rgba(168,85,247,0.08);
+  border-color:rgba(168,85,247,0.2);
+  color:var(--purple);
+}
+
+/* ══════════════════════════════════════
+   PROJECTS
+══════════════════════════════════════ */
+#projects {
+  padding:6rem 3.5rem;
+}
+
+.projects-header {
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3.5rem;
+}
+
+.projects-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,4vw,3.8rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.025em;
+}
+
+.projects-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+
+.projects-count {
+  font-family:'Syne',sans-serif;
+  font-size:5rem;
+  font-weight:800;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.1);
+  line-height:1;
+}
+
+.projects-list {
+  display:flex;flex-direction:column;gap:1px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.project-item {
+  display:grid;
+  grid-template-columns:5rem 1fr auto auto;
+  align-items:center;
+  gap:2rem;
+  padding:2rem 0;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  transition:padding 0.3s;
+  position:relative;
+}
+
+.project-item:last-child{border-bottom:none;}
+
+.project-item::before {
+  content:'';
+  position:absolute;
+  left:-3.5rem;right:-3.5rem;top:0;bottom:0;
+  background:var(--surface);
+  opacity:0;
+  transition:opacity 0.3s;
+  z-index:-1;
+}
+
+.project-item:hover::before{opacity:1;}
+.project-item:hover{padding-left:1rem;padding-right:1rem;}
+
+.proj-num {
+  font-family:'Syne',sans-serif;
+  font-size:0.72rem;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:0.1em;
+}
+
+.proj-info {}
+
+.proj-name {
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--white);
+  margin-bottom:0.3rem;
+  transition:color 0.2s;
+}
+
+.project-item:hover .proj-name{color:var(--lime);}
+
+.proj-desc {
+  font-size:0.85rem;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.proj-cat {
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--muted2);
+  background:var(--surface2);
+  border:1px solid var(--line);
+  padding:0.3rem 0.8rem;
+  border-radius:4px;
+  white-space:nowrap;
+}
+
+.proj-arrow {
+  width:40px;height:40px;
+  border:1px solid var(--line2);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted2);
+  font-size:1rem;
+  transition:all 0.3s;
+  flex-shrink:0;
+}
+
+.project-item:hover .proj-arrow {
+  background:var(--lime);
+  border-color:var(--lime);
+  color:var(--ink);
+  transform:rotate(45deg);
+}
+
+/* ══════════════════════════════════════
+   SERVICES / PRICING
+══════════════════════════════════════ */
+#services {
+  padding:6rem 3.5rem;
+  background:var(--ink2);
+  border-top:1px solid var(--line);
+}
+
+.services-header {
+  text-align:center;
+  margin-bottom:4rem;
+}
+
+.services-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,4vw,3.8rem);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-0.025em;
+  margin-bottom:1rem;
+}
+
+.services-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+
+.services-sub {
+  color:var(--muted2);
+  font-size:1rem;
+  max-width:500px;
+  margin:0 auto;
+  font-weight:400;
+  line-height:1.7;
+}
+
+.pricing-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.price-card {
+  background:var(--ink3);
+  border:1px solid var(--line);
+  border-radius:var(--r3);
+  padding:2.5rem 2.25rem;
+  position:relative;
+  transition:transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+.price-card::after {
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(to right, transparent, var(--lime), transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+
+.price-card:hover {
+  transform:translateY(-8px);
+  border-color:var(--line2);
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+
+.price-card:hover::after{opacity:1;}
+
+.price-card.featured {
+  background:var(--lime);
+  border-color:var(--lime);
+}
+
+.price-card.featured::after{display:none;}
+
+.featured-tag {
+  position:absolute;
+  top:2rem;right:2rem;
+  background:rgba(0,0,0,0.15);
+  color:var(--ink);
+  padding:0.25rem 0.75rem;
+  border-radius:100px;
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+
+.price-tier {
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:1.5rem;
+}
+
+.price-card.featured .price-tier{color:rgba(0,0,0,0.5);}
+
+.price-number {
+  margin-bottom:0.25rem;
+}
+
+.price-pkr {
+  font-family:'Syne',sans-serif;
+  font-size:0.85rem;
+  color:var(--muted2);
+  font-weight:600;
+  vertical-align:top;
+  margin-top:0.5rem;
+  display:inline-block;
+}
+
+.price-card.featured .price-pkr{color:rgba(0,0,0,0.5);}
+
+.price-amount {
+  font-family:'Syne',sans-serif;
+  font-size:3rem;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:-0.03em;
+  line-height:1;
+}
+
+.price-card.featured .price-amount{color:var(--ink);}
+
+.price-note {
+  font-size:0.8rem;
+  color:var(--muted);
+  margin-bottom:2rem;
+  font-weight:400;
+}
+
+.price-card.featured .price-note{color:rgba(0,0,0,0.5);}
+
+.price-name {
+  font-family:'Syne',sans-serif;
+  font-size:1.4rem;
+  font-weight:800;
+  color:var(--white);
+  margin-bottom:0.4rem;
+}
+
+.price-card.featured .price-name{color:var(--ink);}
+
+.price-tagline {
+  font-size:0.85rem;
+  color:var(--muted2);
+  margin-bottom:2rem;
+  font-weight:400;
+}
+
+.price-card.featured .price-tagline{color:rgba(0,0,0,0.55);}
+
+.price-divider {
+  height:1px;
+  background:var(--line);
+  margin-bottom:1.75rem;
+}
+
+.price-card.featured .price-divider{background:rgba(0,0,0,0.12);}
+
+.price-features {
+  list-style:none;
+  flex:1;
+  margin-bottom:2rem;
+}
+
+.price-features li {
+  display:flex;align-items:flex-start;gap:0.75rem;
+  font-size:0.88rem;
+  color:var(--muted2);
+  padding:0.45rem 0;
+  font-weight:400;
+  line-height:1.5;
+}
+
+.price-card.featured .price-features li{color:rgba(0,0,0,0.7);}
+
+.price-features li .check {
+  color:var(--lime);
+  font-size:0.8rem;
+  flex-shrink:0;
+  margin-top:0.15rem;
+  font-weight:700;
+}
+
+.price-card.featured .price-features li .check{color:var(--ink);}
+
+.price-features li.dim .check{color:var(--muted);}
+.price-features li.dim{opacity:0.5;}
+
+.btn-price {
+  display:block;
+  text-align:center;
+  padding:1rem;
+  border-radius:100px;
+  font-weight:700;
+  font-size:0.85rem;
+  letter-spacing:0.04em;
+  text-decoration:none;
+  transition:all 0.25s;
+  cursor:pointer;
+  border:none;
+}
+
+.btn-price.outline {
+  background:transparent;
+  border:1px solid var(--line2);
+  color:var(--white);
+}
+
+.btn-price.outline:hover {
+  border-color:var(--lime);
+  color:var(--lime);
+  background:var(--lime-dim);
+}
+
+.btn-price.dark {
+  background:var(--ink);
+  color:var(--lime);
+}
+
+.btn-price.dark:hover{
+  background:var(--ink2);
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* ══════════════════════════════════════
+   CONTACT
+══════════════════════════════════════ */
+#contact {
+  padding:6rem 3.5rem;
+}
+
+.contact-wrap {
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:5rem;
+  align-items:start;
+}
+
+.contact-left {}
+
+.contact-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,4vw,3.8rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.025em;
+  margin-bottom:1.5rem;
+}
+
+.contact-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+
+.contact-body {
+  color:var(--muted2);
+  font-size:0.95rem;
+  line-height:1.8;
+  margin-bottom:2.5rem;
+  font-weight:400;
+}
+
+.contact-links {
+  display:flex;flex-direction:column;gap:0.75rem;
+}
+
+.c-link {
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  color:var(--muted2);
+  text-decoration:none;
+  font-size:0.88rem;
+  transition:all 0.25s;
+}
+
+.c-link:hover {
+  border-color:rgba(198,241,53,0.3);
+  background:var(--lime-dim);
+  color:var(--lime);
+}
+
+.c-link-icon {
+  width:36px;height:36px;
+  border-radius:8px;
+  background:var(--ink3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  flex-shrink:0;
+}
+
+/* form */
+.contact-form-wrap {
+  background:var(--ink2);
+  border:1px solid var(--line);
+  border-radius:var(--r3);
+  padding:2.75rem;
+  position:relative;overflow:hidden;
+}
+
+.contact-form-wrap::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right, var(--lime), var(--blue), var(--purple));
+}
+
+.form-label {
+  display:block;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:0.5rem;
+}
+
+.form-group{margin-bottom:1.25rem;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+.form-input, .form-textarea, .form-select {
+  width:100%;
+  background:var(--ink3);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:0.85rem 1rem;
+  color:var(--white);
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:0.9rem;
+  font-weight:400;
+  outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s;
+  appearance:none;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color:rgba(198,241,53,0.4);
+  box-shadow:0 0 0 3px rgba(198,241,53,0.06);
+}
+
+.form-input::placeholder,.form-textarea::placeholder{color:var(--muted);}
+
+.form-textarea{resize:vertical;min-height:110px;}
+.form-select option{background:var(--ink3);}
+
+.form-submit {
+  width:100%;
+  padding:1rem;
+  background:var(--lime);
+  color:var(--ink);
+  border:none;
+  border-radius:100px;
+  font-family:'Syne',sans-serif;
+  font-size:0.9rem;
+  font-weight:800;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.25s;
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+  box-shadow:0 0 40px rgba(198,241,53,0);
+}
+
+.form-submit:hover {
+  background:var(--lime2);
+  box-shadow:0 8px 50px rgba(198,241,53,0.3);
+  transform:translateY(-2px);
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  border-top:1px solid var(--line);
+  padding:2rem 3.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+.footer-brand {
+  font-family:'Syne',sans-serif;
+  font-size:0.95rem;
+  font-weight:800;
+  color:var(--white);
+}
+
+.footer-brand span{color:var(--lime);}
+
+.footer-right {
+  font-size:0.78rem;
+  color:var(--muted);
+}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+.reveal {
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:900px){
+  nav{padding:1.25rem 1.5rem;}
+  .nav-links{display:none;}
+  #hero,#about,#skills,#services,#projects,#contact{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero-meta{flex-direction:column;align-items:flex-start;}
+  .about-grid,.skills-header,.contact-wrap,.projects-header{grid-template-columns:1fr;gap:2.5rem;}
+  .about-avatar-box{aspect-ratio:16/9;}
+  .about-stat-card.card-1{bottom:-1rem;right:0;}
+  .about-stat-card.card-2{display:none;}
+  .skills-bento{grid-template-columns:1fr 1fr;}
+  .skill-tile.wide{grid-column:span 2;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+  .project-item{grid-template-columns:3rem 1fr auto;gap:1rem;}
+  .proj-cat{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <span>SK Dev Studio</span>
+    <span class="logo-badge">Open</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-hire">Hire Me →</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Available for Freelance · Upwork & Fiverr
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="line1">Shahzaib</span>
+      <span class="line2">Khan</span>
+      <span class="line3">Computer Engineer &amp; Full-Stack Developer</span>
+    </h1>
+
+    <div class="hero-meta">
+      <p class="hero-desc">
+        I build <strong>end-to-end digital solutions</strong> — from pixel-perfect MERN web apps and Python automation pipelines to MATLAB signal processing and embedded hardware systems.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-lime">View Packages ↘</a>
+        <a href="#projects" class="btn-ghost">See Work</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">MERN Stack</span>
+    <span class="ticker-item">Python Automation</span>
+    <span class="ticker-item">REST APIs</span>
+    <span class="ticker-item">MATLAB DSP</span>
+    <span class="ticker-item">Embedded Systems</span>
+    <span class="ticker-item">Circuit Design</span>
+    <span class="ticker-item">Web Scraping</span>
+    <span class="ticker-item">IoT Development</span>
+    <span class="ticker-item">MERN Stack</span>
+    <span class="ticker-item">Python Automation</span>
+    <span class="ticker-item">REST APIs</span>
+    <span class="ticker-item">MATLAB DSP</span>
+    <span class="ticker-item">Embedded Systems</span>
+    <span class="ticker-item">Circuit Design</span>
+    <span class="ticker-item">Web Scraping</span>
+    <span class="ticker-item">IoT Development</span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-avatar-box">
+        <div class="avatar-initials">SK</div>
+      </div>
+      <div class="about-stat-card card-1">
+        <div class="stat-big">90+</div>
+        <div class="stat-small-label">Projects Delivered</div>
+      </div>
+      <div class="about-stat-card card-2">
+        <div class="stat-big">7+</div>
+        <div class="stat-small-label">Tech Domains</div>
+      </div>
+    </div>
+
+    <div class="about-content reveal" style="transition-delay:0.15s">
+      <div class="section-tag">About Me</div>
+      <h2 class="about-title">Engineering ideas<br>into <em>reality</em></h2>
+      <p class="about-body">
+        I'm a <strong>Computer Engineering student</strong> who lives at the intersection of software and hardware. I build full-stack web applications with the MERN stack, Python automation systems, MATLAB signal processing tools, and embedded hardware — making me a rare engineer who can take a project from concept to deployment across the full stack.
+      </p>
+      <p class="about-body">
+        Currently active on <strong>Upwork and Fiverr</strong>, delivering professional, on-time solutions with clean code, full documentation, and post-delivery support for every client.
+      </p>
+      <div class="platform-row">
+        <span class="platform-chip active">✦ Upwork</span>
+        <span class="platform-chip active">✦ Fiverr</span>
+        <span class="platform-chip">Direct Hire</span>
+        <span class="platform-chip">Freelancer.com</span>
+      </div>
+      <a href="#contact" class="btn-lime">Start a Project →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="skills-header reveal">
+    <div>
+      <div class="section-tag">Technical Skills</div>
+      <h2 class="skills-title">What I'm<br><em>built with</em></h2>
+    </div>
+    <p class="skills-intro">Four distinct technical domains — full-stack web development, automation, signal processing, and embedded systems — packaged into one engineer who can build the entire product.</p>
+  </div>
+
+  <div class="skills-bento">
+    <div class="skill-tile wide reveal">
+      <span class="tile-icon">⚛️</span>
+      <div class="tile-name">MERN Stack Development</div>
+      <div class="tile-tags">
+        <span class="tile-tag lime">MongoDB</span>
+        <span class="tile-tag lime">Express.js</span>
+        <span class="tile-tag lime">React.js</span>
+        <span class="tile-tag lime">Node.js</span>
+        <span class="tile-tag">REST APIs</span>
+        <span class="tile-tag">JWT Auth</span>
+        <span class="tile-tag">Tailwind CSS</span>
+        <span class="tile-tag">Redux</span>
+        <span class="tile-tag">Next.js</span>
+      </div>
+    </div>
+
+    <div class="skill-tile reveal" style="transition-delay:0.1s">
+      <span class="tile-icon">🐍</span>
+      <div class="tile-name">Python & APIs</div>
+      <div class="tile-tags">
+        <span class="tile-tag purple">FastAPI</span>
+        <span class="tile-tag purple">Flask</span>
+        <span class="tile-tag purple">Selenium</span>
+        <span class="tile-tag purple">Pandas</span>
+        <span class="tile-tag">NumPy</span>
+        <span class="tile-tag">Web Scraping</span>
+      </div>
+    </div>
+
+    <div class="skill-tile reveal" style="transition-delay:0.15s">
+      <span class="tile-icon">📡</span>
+      <div class="tile-name">MATLAB & DSP</div>
+      <div class="tile-tags">
+        <span class="tile-tag orange">MATLAB</span>
+        <span class="tile-tag orange">Simulink</span>
+        <span class="tile-tag orange">FFT</span>
+        <span class="tile-tag orange">Filter Design</span>
+        <span class="tile-tag">Image Processing</span>
+      </div>
+    </div>
+
+    <div class="skill-tile reveal" style="transition-delay:0.05s">
+      <span class="tile-icon">🔌</span>
+      <div class="tile-name">Embedded Systems</div>
+      <div class="tile-tags">
+        <span class="tile-tag blue">Arduino</span>
+        <span class="tile-tag blue">Embedded C</span>
+        <span class="tile-tag blue">Proteus</span>
+        <span class="tile-tag blue">PCB Design</span>
+        <span class="tile-tag">UART/SPI/I2C</span>
+      </div>
+    </div>
+
+    <div class="skill-tile reveal" style="transition-delay:0.2s">
+      <span class="tile-icon">🗄️</span>
+      <div class="tile-name">Cloud & DevOps</div>
+      <div class="tile-tags">
+        <span class="tile-tag">Firebase</span>
+        <span class="tile-tag">Docker</span>
+        <span class="tile-tag">Git/GitHub</span>
+        <span class="tile-tag">MySQL</span>
+        <span class="tile-tag">Postman</span>
+      </div>
+    </div>
+
+    <div class="skill-tile wide reveal" style="transition-delay:0.25s">
+      <span class="tile-icon">🎨</span>
+      <div class="tile-name">Frontend & Design</div>
+      <div class="tile-tags">
+        <span class="tile-tag lime">HTML5</span>
+        <span class="tile-tag lime">CSS3</span>
+        <span class="tile-tag lime">JavaScript</span>
+        <span class="tile-tag">TypeScript</span>
+        <span class="tile-tag">Figma</span>
+        <span class="tile-tag">Responsive Design</span>
+        <span class="tile-tag">Bootstrap</span>
+        <span class="tile-tag">GSAP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-tag">Portfolio</div>
+      <h2 class="projects-title">Selected<br><em>work</em></h2>
+    </div>
+    <div class="projects-count">06</div>
+  </div>
+
+  <div class="projects-list">
+    <div class="project-item reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-info">
+        <div class="proj-name">E-Commerce Platform</div>
+        <div class="proj-desc">Full-featured store with cart, Stripe payments, JWT auth & real-time order tracking</div>
+      </div>
+      <div class="proj-cat">MERN Stack</div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.05s">
+      <div class="proj-num">02</div>
+      <div class="proj-info">
+        <div class="proj-name">Web Scraping & Report Bot</div>
+        <div class="proj-desc">Selenium automation generating PDF reports with SMTP scheduling</div>
+      </div>
+      <div class="proj-cat">Python</div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.1s">
+      <div class="proj-num">03</div>
+      <div class="proj-info">
+        <div class="proj-name">Audio Signal Denoising</div>
+        <div class="proj-desc">Real-time adaptive filtering using FFT-based noise estimation in MATLAB & Simulink</div>
+      </div>
+      <div class="proj-cat">MATLAB / DSP</div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.15s">
+      <div class="proj-num">04</div>
+      <div class="proj-info">
+        <div class="proj-name">Smart Home IoT System</div>
+        <div class="proj-desc">Arduino + MQTT + React web dashboard for real-time appliance control</div>
+      </div>
+      <div class="proj-cat">Embedded / IoT</div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.2s">
+      <div class="proj-num">05</div>
+      <div class="proj-info">
+        <div class="proj-name">Task Management REST API</div>
+        <div class="proj-desc">FastAPI + PostgreSQL + Docker with role-based auth and Swagger docs</div>
+      </div>
+      <div class="proj-cat">Python / API</div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.25s">
+      <div class="proj-num">06</div>
+      <div class="proj-info">
+        <div class="proj-name">Medical Image Enhancement</div>
+        <div class="proj-desc">MATLAB pipeline for MRI scan enhancement using histogram equalization & edge detection</div>
+      </div>
+      <div class="proj-cat">MATLAB / Imaging</div>
+      <div class="proj-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-tag">Pricing Packages</div>
+    <h2 class="services-title">Transparent pricing,<br><em>exceptional results</em></h2>
+    <p class="services-sub">Every package includes full source code, documentation, and post-delivery support. Designed for Upwork & Fiverr clients.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <!-- BASIC -->
+    <div class="price-card reveal">
+      <div class="price-tier">// Basic Plan</div>
+      <div class="price-name">Starter</div>
+      <div class="price-tagline">Simple, focused deliverables</div>
+      <div class="price-number">
+        <span class="price-pkr">PKR </span>
+        <span class="price-amount">22,499</span>
+      </div>
+      <div class="price-note">per project · one-time payment</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Single-page web app or landing page</li>
+        <li><span class="check">✓</span> Python script or automation bot</li>
+        <li><span class="check">✓</span> Basic MATLAB signal processing task</li>
+        <li><span class="check">✓</span> Source code + documentation</li>
+        <li><span class="check">✓</span> 1 round of revisions</li>
+        <li><span class="check">✓</span> 3-day delivery target</li>
+        <li class="dim"><span class="check">✗</span> Multi-platform deployment</li>
+        <li class="dim"><span class="check">✗</span> Database integration</li>
+      </ul>
+      <a href="#contact" class="btn-price outline">Get Started →</a>
+    </div>
+
+    <!-- STANDARD (featured) -->
+    <div class="price-card featured reveal" style="transition-delay:0.1s">
+      <span class="featured-tag">★ Most Popular</span>
+      <div class="price-tier">// Standard Plan</div>
+      <div class="price-name">Professional</div>
+      <div class="price-tagline">Full-stack apps & embedded projects</div>
+      <div class="price-number">
+        <span class="price-pkr">PKR </span>
+        <span class="price-amount">45,000</span>
+      </div>
+      <div class="price-note">per project · one-time payment</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Full MERN stack web application</li>
+        <li><span class="check">✓</span> REST API with auth + database</li>
+        <li><span class="check">✓</span> Embedded system + firmware + PCB</li>
+        <li><span class="check">✓</span> Advanced MATLAB simulation + report</li>
+        <li><span class="check">✓</span> 3 rounds of revisions</li>
+        <li><span class="check">✓</span> Deployment assistance</li>
+        <li><span class="check">✓</span> 7-day delivery target</li>
+        <li><span class="check">✓</span> Priority support & communication</li>
+      </ul>
+      <a href="#contact" class="btn-price dark">Hire Me Now →</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="price-card reveal" style="transition-delay:0.2s">
+      <div class="price-tier">// Premium Plan</div>
+      <div class="price-name">Enterprise</div>
+      <div class="price-tagline">Complex multi-system solutions</div>
+      <div class="price-number">
+        <span class="price-pkr">PKR </span>
+        <span class="price-amount">80K+</span>
+      </div>
+      <div class="price-note">custom quote · scope-based</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Enterprise-grade web platform</li>
+        <li><span class="check">✓</span> IoT: hardware + software + cloud</li>
+        <li><span class="check">✓</span> ML/DSP integrated pipeline</li>
+        <li><span class="check">✓</span> Mobile-responsive + PWA</li>
+        <li><span class="check">✓</span> Unlimited revisions</li>
+        <li><span class="check">✓</span> Full cloud deployment (AWS/Firebase)</li>
+        <li><span class="check">✓</span> Custom timeline agreed upfront</li>
+        <li><span class="check">✓</span> 90-day post-delivery support</li>
+      </ul>
+      <a href="#contact" class="btn-price outline">Request Quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="contact-title">Let's build<br>something <em>great</em></h2>
+      <p class="contact-body">Whether you have a full brief or just an idea, I respond within 24 hours and offer free discovery calls for new clients.</p>
+
+      <div class="contact-links">
+        <a href="mailto:shahzaib.khan.dev@gmail.com" class="c-link">
+          <div class="c-link-icon">✉️</div>
+          shahzaibbb987@gmail.com
+        </a>
+      
+        <a href="#" class="c-link">
+          <div class="c-link-icon">💻</div>
+          GitHub — https://github.com/shahzaibak7
+        </a>
+        <a href="#" class="c-link">
+          <div class="c-link-icon">🔗</div>
+          LinkedIn — https://www.linkedin.com/in/shahzaib-k-5a2288323/
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal" style="transition-delay:0.15s">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="john@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Type</label>
+        <select class="form-select">
+          <option value="">Select a category...</option>
+          <option>MERN Stack Web App</option>
+          <option>Python Automation / API</option>
+          <option>MATLAB Signal Processing</option>
+          <option>Embedded Systems / Hardware</option>
+          <option>Full-Stack + Embedded (IoT)</option>
+          <option>Other / Custom</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Budget</label>
+        <select class="form-select">
+          <option value="">Select a package...</option>
+          <option>Starter — PKR 22,499</option>
+          <option>Professional — PKR 45,000</option>
+          <option>Enterprise — PKR 80,000+</option>
+          <option>Discuss after scope review</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Details</label>
+        <textarea class="form-textarea" placeholder="Describe your project, timeline, and any specific requirements..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm(this)">
+        Send Message ↗
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">SK Dev <span>Studio</span></div>
+  <div class="footer-right">© 2025 Shahzaib Khan · Computer Engineer · Pakistan</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx+'px'; cur.style.top = my+'px';
+});
+
+function animRing(){
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a,button,.project-item,.skill-tile,.price-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.width = '20px';
+    cur.style.height = '20px';
+    ring.style.width = '60px';
+    ring.style.height = '60px';
+    ring.style.opacity = '0.8';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.width = '10px';
+    cur.style.height = '10px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+    ring.style.opacity = '0.5';
+  });
+});
+
+// ── HERO BG CODE RAIN ──
+const heroBg = document.getElementById('heroBg');
+const codeChars = ['0','1','{','}','<','>','/',';','=','(',')','&','|','*','#','//','let','fn','->','::'];
+for(let i=0; i<400; i++){
+  const s = document.createElement('span');
+  s.textContent = codeChars[Math.floor(Math.random()*codeChars.length)];
+  s.style.opacity = Math.random() * 0.8 + 0.1;
+  heroBg.appendChild(s);
+}
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => obs.observe(r));
+
+// ── FORM SUBMIT ──
+function submitForm(btn){
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✓ Message Sent!';
+  btn.style.background = '#00d97e';
+  btn.style.boxShadow = '0 8px 40px rgba(0,217,126,0.35)';
+  btn.disabled = true;
+  setTimeout(()=>{
+    btn.innerHTML = orig;
+    btn.style.background = '';
+    btn.style.boxShadow = '';
+    btn.disabled = false;
+  }, 3500);
+}
+
+// ── NAV ACTIVE ──
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    const isActive = a.getAttribute('href') === '#' + current;
+    a.style.color = isActive ? 'var(--white)' : '';
+  });
+});
+</script>
+</body>
+</html>
