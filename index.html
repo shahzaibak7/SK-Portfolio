@@ -3,1768 +3,1996 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SK Dev Studio — Shahzaib Khan</title>
+<title>SK Dev Studio — Shahzaib Khan · Computer Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,100;0,300;0,400;0,500;1,300&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-/* ══════════════════════════════════════
-   ROOT & THEME
-══════════════════════════════════════ */
+/* ════════════════════════════════════════════════
+   SYSTEM: COLD ENGINEERING — DARK INDUSTRIAL
+   Palette: #0B0E14 bg · #00E5FF cyan · #FF3B3B red alert
+   Fonts: Orbitron (display) + JetBrains Mono + Outfit
+════════════════════════════════════════════════ */
 :root {
-  --ink: #08090c;
-  --ink2: #12141a;
-  --ink3: #1a1d26;
-  --surface: #1e2230;
-  --surface2: #252938;
-  --line: rgba(255,255,255,0.07);
-  --line2: rgba(255,255,255,0.12);
-  --lime: #c6f135;
-  --lime2: #d8ff4a;
-  --lime-dim: rgba(198,241,53,0.1);
-  --lime-glow: rgba(198,241,53,0.18);
-  --white: #f0f2f7;
-  --muted: #6b7394;
-  --muted2: #9aa0bd;
-  --orange: #ff6c3e;
-  --blue: #4d9fff;
-  --purple: #a855f7;
-  --r: 0.75rem;
-  --r2: 1.25rem;
-  --r3: 2rem;
+  --void:    #0B0E14;
+  --void2:   #0F1319;
+  --void3:   #141A24;
+  --panel:   #161C28;
+  --panel2:  #1C2334;
+  --border:  rgba(0,229,255,0.10);
+  --border2: rgba(0,229,255,0.22);
+  --cyan:    #00E5FF;
+  --cyan2:   #00BFEA;
+  --cyan-dim:rgba(0,229,255,0.06);
+  --cyan-glow:rgba(0,229,255,0.15);
+  --red:     #FF3B3B;
+  --amber:   #FFB800;
+  --green:   #00FF94;
+  --white:   #EDF2FF;
+  --grey:    #A0AABB;
+  --grey2:   #5A6478;
+  --ff-display: 'Orbitron', monospace;
+  --ff-mono:    'JetBrains Mono', monospace;
+  --ff-body:    'Outfit', sans-serif;
 }
 
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;font-size:16px;}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
-  background: var(--ink);
+  background: var(--void);
   color: var(--white);
-  font-family: 'Cabinet Grotesk', sans-serif;
+  font-family: var(--ff-body);
   overflow-x: hidden;
-  line-height: 1.6;
   cursor: none;
+  line-height: 1.6;
 }
 
-/* custom cursor */
-.cursor {
-  position: fixed;
-  width: 10px; height: 10px;
-  background: var(--lime);
+/* ── CUSTOM CURSOR ── */
+.cur-dot {
+  position: fixed; z-index: 99999;
+  width: 6px; height: 6px;
+  background: var(--cyan);
   border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
   transform: translate(-50%,-50%);
-  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
-  mix-blend-mode: difference;
+  pointer-events: none;
+  box-shadow: 0 0 12px var(--cyan);
+  transition: width .2s, height .2s;
 }
-.cursor-ring {
-  position: fixed;
-  width: 36px; height: 36px;
-  border: 1px solid var(--lime);
+.cur-ring {
+  position: fixed; z-index: 99998;
+  width: 28px; height: 28px;
+  border: 1px solid var(--cyan);
   border-radius: 50%;
-  pointer-events: none;
-  z-index: 99998;
   transform: translate(-50%,-50%);
-  transition: transform 0.12s ease, width 0.3s, height 0.3s, opacity 0.3s;
-  opacity: 0.5;
+  pointer-events: none;
+  opacity: 0.4;
+  transition: width .3s, height .3s, opacity .3s;
 }
 
-/* scrollbar */
-::-webkit-scrollbar{width:3px;}
-::-webkit-scrollbar-track{background:var(--ink);}
-::-webkit-scrollbar-thumb{background:var(--lime);border-radius:2px;}
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--cyan); }
 
-/* ══════════════════════════════════════
-   NOISE + GRAIN OVERLAY
-══════════════════════════════════════ */
+/* ════════════════════════════════════════════════
+   SCANLINE OVERLAY
+════════════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9997; pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+}
+
+/* Blueprint grid */
 body::after {
-  content:'';
-  position:fixed;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  pointer-events:none;
-  z-index:9998;
-  opacity:0.6;
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════════════
    NAV
-══════════════════════════════════════ */
+════════════════════════════════════════════════ */
 nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
+  position: fixed; top: 0; left: 0; right: 0;
   z-index: 1000;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.4rem 3.5rem;
-  mix-blend-mode: normal;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 4rem;
+  background: rgba(11,14,20,0.92);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
 }
 
-nav::before {
-  content:'';
-  position:absolute;inset:0;
-  background:linear-gradient(to bottom, rgba(8,9,12,0.95) 0%, transparent 100%);
-  backdrop-filter: blur(0px);
-  pointer-events:none;
+.nav-logo {
+  display: flex; align-items: center; gap: 0.75rem;
+  text-decoration: none;
 }
-
-.nav-brand {
-  position:relative;z-index:1;
-  font-family:'Syne',sans-serif;
-  font-size:1.15rem;
-  font-weight:800;
-  color:var(--white);
-  text-decoration:none;
-  letter-spacing:0.02em;
-  display:flex;align-items:center;gap:0.5rem;
+.nav-logo-sq {
+  width: 34px; height: 34px;
+  border: 1px solid var(--cyan);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-display);
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--cyan);
+  position: relative;
+  box-shadow: inset 0 0 12px rgba(0,229,255,0.1), 0 0 12px rgba(0,229,255,0.08);
 }
-
-.nav-brand .logo-badge {
-  background:var(--lime);
-  color:var(--ink);
-  font-size:0.65rem;
-  font-weight:800;
-  padding:0.15rem 0.45rem;
-  border-radius:4px;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
+.nav-logo-sq::before {
+  content: '';
+  position: absolute; top: -1px; left: -1px;
+  width: 6px; height: 6px;
+  border-top: 1px solid var(--cyan); border-left: 1px solid var(--cyan);
+}
+.nav-logo-sq::after {
+  content: '';
+  position: absolute; bottom: -1px; right: -1px;
+  width: 6px; height: 6px;
+  border-bottom: 1px solid var(--cyan); border-right: 1px solid var(--cyan);
+}
+.nav-logo-text {
+  font-family: var(--ff-display);
+  font-size: 0.78rem; font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+.nav-logo-text small {
+  display: block;
+  font-family: var(--ff-mono);
+  font-size: 0.55rem;
+  color: var(--grey2);
+  letter-spacing: 0.08em;
+  font-weight: 300;
 }
 
 .nav-links {
-  position:relative;z-index:1;
-  display:flex;gap:2.5rem;list-style:none;
+  display: flex; gap: 2.5rem; list-style: none;
 }
-
 .nav-links a {
-  color:var(--muted2);
-  text-decoration:none;
-  font-size:0.82rem;
-  font-weight:500;
-  letter-spacing:0.04em;
-  transition:color 0.2s;
-  position:relative;
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  color: var(--grey2);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color .2s;
+  position: relative;
 }
-
-.nav-links a:hover{color:var(--white);}
-
-.nav-hire {
-  position:relative;z-index:1;
-  background:var(--lime);
-  color:var(--ink) !important;
-  padding:0.55rem 1.4rem;
-  border-radius:100px;
-  font-weight:700;
-  font-size:0.82rem;
-  letter-spacing:0.04em;
-  text-decoration:none;
-  transition:background 0.2s, transform 0.2s, box-shadow 0.2s;
-  display:inline-block;
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--cyan);
+  transition: width .3s;
 }
+.nav-links a:hover { color: var(--cyan); }
+.nav-links a:hover::after { width: 100%; }
 
-.nav-hire:hover {
-  background:var(--lime2);
-  transform:translateY(-1px);
-  box-shadow:0 6px 30px rgba(198,241,53,0.25);
+.nav-status {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--ff-mono);
+  font-size: 0.62rem; color: var(--grey2);
+  letter-spacing: 0.08em;
 }
+.pulse-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulseGreen 2s infinite;
+}
+@keyframes pulseGreen { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
 
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════════════
    HERO
-══════════════════════════════════════ */
+════════════════════════════════════════════════ */
 #hero {
-  min-height:100vh;
-  display:flex;flex-direction:column;
-  justify-content:flex-end;
-  padding:0 3.5rem 4rem;
-  position:relative;
-  overflow:hidden;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  position: relative;
+  padding-top: 65px;
+  z-index: 1;
+  overflow: hidden;
 }
 
-/* Hero background — abstract code art */
-.hero-bg {
-  position:absolute;inset:0;
-  display:grid;
-  grid-template-columns:repeat(20,1fr);
-  grid-template-rows:repeat(20,1fr);
-  opacity:0.06;
-  z-index:0;
-  pointer-events:none;
+/* Animated circuit lines */
+.circuit-bg {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.circuit-bg svg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0.06;
 }
 
-.hero-bg span {
-  font-family:'Cabinet Grotesk',monospace;
-  font-size:0.55rem;
-  color:var(--lime);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-  white-space:nowrap;
+/* Hero orb glow */
+.hero-glow {
+  position: absolute;
+  top: 10%; left: 50%;
+  width: 600px; height: 600px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+  animation: glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse { 0%,100%{opacity:0.6;} 50%{opacity:1;} }
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 5rem 4rem 4.5rem;
+  border-right: 1px solid var(--border);
+  position: relative; z-index: 1;
 }
 
-/* big animated circle */
-.hero-orb {
-  position:absolute;
-  top:-20%; right:-10%;
-  width:700px; height:700px;
-  border-radius:50%;
-  background:radial-gradient(circle at 40% 40%, rgba(198,241,53,0.07), rgba(77,159,255,0.04) 50%, transparent 70%);
-  animation:orbPulse 8s ease-in-out infinite;
-  pointer-events:none;
+/* corner marks */
+.hero-left::before {
+  content:'';
+  position: absolute; top: 80px; left: 4rem;
+  width: 48px; height: 48px;
+  border-top: 1px solid var(--cyan); border-left: 1px solid var(--cyan);
+  opacity: 0.3;
 }
 
-@keyframes orbPulse {
-  0%,100%{transform:scale(1) rotate(0deg);}
-  50%{transform:scale(1.05) rotate(5deg);}
+.hero-tag {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem; color: var(--cyan);
+  letter-spacing: 0.25em; text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.hero-tag::before {
+  content: '';
+  width: 40px; height: 1px; background: var(--cyan);
 }
 
-.hero-orb2 {
-  position:absolute;
-  bottom:-15%; left:-5%;
-  width:500px; height:500px;
-  border-radius:50%;
-  background:radial-gradient(circle, rgba(168,85,247,0.06), transparent 70%);
-  animation:orbPulse 10s ease-in-out infinite reverse;
-  pointer-events:none;
+.hero-name {
+  font-family: var(--ff-display);
+  font-size: clamp(3.8rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+.hero-name .first { color: var(--white); display: block; }
+.hero-name .last {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(0,229,255,0.4);
+  position: relative;
+}
+.hero-name .last::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0;
+  background: linear-gradient(135deg, var(--cyan) 0%, rgba(0,229,255,0.4) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  clip-path: polygon(0 0, 60% 0, 40% 100%, 0 100%);
 }
 
-.hero-content {position:relative;z-index:1;}
-
-.hero-eyebrow {
-  display:inline-flex;
-  align-items:center;
-  gap:0.6rem;
-  background:rgba(255,255,255,0.04);
-  border:1px solid var(--line2);
-  padding:0.35rem 0.9rem;
-  border-radius:100px;
-  font-size:0.78rem;
-  color:var(--muted2);
-  letter-spacing:0.05em;
-  margin-bottom:2rem;
+.hero-role {
+  font-family: var(--ff-mono);
+  font-size: 0.85rem; font-weight: 300;
+  color: var(--grey);
+  letter-spacing: 0.06em;
+  margin-bottom: 3rem;
+  padding-left: 2px;
 }
+.hero-role .cyan { color: var(--cyan); }
 
-.hero-eyebrow .dot {
-  width:6px;height:6px;
-  border-radius:50%;
-  background:var(--lime);
-  box-shadow:0 0 8px var(--lime);
-  animation:pulseDot 2s infinite;
-}
-
-@keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:0.3;}}
-
-.hero-headline {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(4rem,9vw,8.5rem);
-  font-weight:800;
-  line-height:0.95;
-  letter-spacing:-0.03em;
-  margin-bottom:0;
-}
-
-.hero-headline .line1 {color:var(--white);}
-.hero-headline .line2 {
-  -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
-  color:transparent;
-  display:block;
-}
-
-.hero-headline .line3 {
-  color:var(--lime);
-  display:block;
-  font-style:italic;
-  font-family:'Instrument Serif',serif;
-  font-weight:400;
-  font-size:0.65em;
-  letter-spacing:0;
-  line-height:1.2;
-}
-
-.hero-meta {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  margin-top:3.5rem;
-  padding-top:2rem;
-  border-top:1px solid var(--line);
-  gap:2rem;
+.hero-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
 }
 
 .hero-desc {
-  color:var(--muted2);
-  font-size:1rem;
-  line-height:1.7;
-  max-width:480px;
-  font-weight:400;
+  font-size: 0.92rem; color: var(--grey);
+  line-height: 1.75; max-width: 420px;
+  font-weight: 300;
+}
+.hero-desc strong { color: var(--white); font-weight: 500; }
+
+.hero-btns { display: flex; gap: 0.75rem; flex-shrink: 0; }
+
+.btn-cyan {
+  background: var(--cyan);
+  color: var(--void);
+  padding: 0.8rem 1.8rem;
+  font-family: var(--ff-display);
+  font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border: none; cursor: pointer;
+  transition: all .25s;
+  box-shadow: 0 0 30px rgba(0,229,255,0.25);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.btn-cyan:hover {
+  background: #fff;
+  box-shadow: 0 0 50px rgba(0,229,255,0.5);
+  transform: translateY(-2px);
 }
 
-.hero-desc strong{color:var(--white);font-weight:500;}
-
-.hero-actions {
-  display:flex;
-  gap:1rem;
-  flex-shrink:0;
+.btn-wire {
+  background: transparent;
+  color: var(--cyan);
+  padding: 0.8rem 1.8rem;
+  font-family: var(--ff-display);
+  font-size: 0.6rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  transition: all .25s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.btn-wire:hover {
+  border-color: var(--cyan);
+  background: var(--cyan-dim);
+  box-shadow: 0 0 20px rgba(0,229,255,0.1);
 }
 
-.btn-lime {
-  background:var(--lime);
-  color:var(--ink);
-  padding:0.9rem 2.2rem;
-  border-radius:100px;
-  font-weight:700;
-  font-size:0.88rem;
-  letter-spacing:0.03em;
-  text-decoration:none;
-  display:inline-flex;align-items:center;gap:0.5rem;
-  transition:all 0.25s;
-  box-shadow:0 0 40px rgba(198,241,53,0);
-  border:none;cursor:pointer;
+/* Hero right panel */
+.hero-right {
+  display: flex; flex-direction: column;
+  position: relative; z-index: 1;
 }
 
-.btn-lime:hover{
-  background:var(--lime2);
-  transform:translateY(-3px);
-  box-shadow:0 12px 50px rgba(198,241,53,0.3);
+.hero-panel-dark {
+  flex: 1;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: 3rem 2.5rem;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
 }
 
-.btn-ghost {
-  background:transparent;
-  color:var(--white);
-  padding:0.9rem 2.2rem;
-  border-radius:100px;
-  font-weight:500;
-  font-size:0.88rem;
-  letter-spacing:0.03em;
-  text-decoration:none;
-  display:inline-flex;align-items:center;gap:0.5rem;
-  border:1px solid var(--line2);
-  transition:all 0.25s;
+.hero-panel-dark::before {
+  content: 'SK';
+  position: absolute; bottom: -2rem; right: -1rem;
+  font-family: var(--ff-display);
+  font-size: 12rem; font-weight: 900;
+  color: rgba(0,229,255,0.02);
+  line-height: 1; pointer-events: none; letter-spacing: -0.05em;
 }
 
-.btn-ghost:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.04);}
+.panel-sys-label {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem; color: var(--grey2);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.panel-sys-label::before {
+  content: '►';
+  color: var(--cyan);
+  font-size: 0.45rem;
+}
+
+.sys-metric {
+  margin-bottom: 1.8rem;
+}
+.sys-metric-val {
+  font-family: var(--ff-display);
+  font-size: 3rem; font-weight: 700;
+  color: var(--cyan);
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(0,229,255,0.4);
+}
+.sys-metric-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem; color: var(--grey2);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-top: 0.15rem;
+}
+
+.panel-hr { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+.skill-pills {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.skill-pill {
+  border: 1px solid var(--border);
+  color: var(--grey2);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  background: rgba(0,229,255,0.03);
+}
+
+.hero-panel-bottom {
+  background: var(--cyan);
+  padding: 1.4rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.panel-avail-text {
+  font-family: var(--ff-display);
+  font-size: 0.58rem; font-weight: 700;
+  color: var(--void);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  line-height: 1.6;
+}
+.panel-avail-text span { font-size: 0.72rem; display: block; }
 
 /* scroll indicator */
-.scroll-hint {
-  position:absolute;
-  bottom:2rem;left:3.5rem;
-  display:flex;align-items:center;gap:0.8rem;
-  color:var(--muted);
-  font-size:0.72rem;
-  letter-spacing:0.12em;
-  text-transform:uppercase;
-  z-index:1;
+.scroll-pill {
+  position: absolute;
+  bottom: 2rem; left: 4rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  z-index: 2;
+}
+.scroll-pill-line {
+  width: 36px; height: 1px;
+  background: var(--grey2);
+  position: relative; overflow: hidden;
+}
+.scroll-pill-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--cyan);
+  animation: scanLine 2s linear infinite;
+}
+@keyframes scanLine { to { left: 100%; } }
+.scroll-text {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem; color: var(--grey2);
+  letter-spacing: 0.14em; text-transform: uppercase;
 }
 
-.scroll-line {
-  width:40px;height:1px;
-  background:var(--muted);
-  position:relative;overflow:hidden;
+/* ════════════════════════════════════════════════
+   TICKER
+════════════════════════════════════════════════ */
+.ticker-bar {
+  background: var(--void2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 0;
+  overflow: hidden; white-space: nowrap;
+  position: relative; z-index: 1;
 }
-
-.scroll-line::after {
-  content:'';
-  position:absolute;
-  top:0;left:-100%;
-  width:100%;height:100%;
-  background:var(--lime);
-  animation:scrollAnim 2s ease-in-out infinite;
-}
-
-@keyframes scrollAnim{0%{left:-100%;}100%{left:100%;}}
-
-/* ══════════════════════════════════════
-   MARQUEE TICKER
-══════════════════════════════════════ */
-.ticker {
-  background:var(--lime);
-  padding:0.9rem 0;
-  overflow:hidden;
-  white-space:nowrap;
-  border-top:1px solid rgba(198,241,53,0.3);
-  border-bottom:1px solid rgba(198,241,53,0.3);
-}
-
 .ticker-inner {
-  display:inline-flex;
-  animation:ticker 25s linear infinite;
+  display: inline-flex;
+  animation: tickerScroll 30s linear infinite;
 }
-
+@keyframes tickerScroll { from{transform:translateX(0);} to{transform:translateX(-50%);} }
 .ticker-item {
-  font-family:'Syne',sans-serif;
-  font-size:0.8rem;
-  font-weight:700;
-  color:var(--ink);
-  text-transform:uppercase;
-  letter-spacing:0.1em;
-  padding:0 2.5rem;
-  display:inline-flex;align-items:center;gap:2rem;
+  font-family: var(--ff-mono);
+  font-size: 0.65rem; font-weight: 300;
+  color: var(--grey2);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0 2rem;
+  display: inline-flex; align-items: center; gap: 1.5rem;
+}
+.ticker-item .sep { color: var(--cyan); font-size: 0.5rem; }
+
+/* ════════════════════════════════════════════════
+   SECTION FRAMEWORK
+════════════════════════════════════════════════ */
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 4rem 4rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+  position: relative; z-index: 1;
 }
 
-.ticker-item::after {
-  content:'★';
-  font-size:0.6rem;
-  opacity:0.5;
+.section-id {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem; color: var(--cyan);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-id::before {
+  content: '//';
+  opacity: 0.5;
 }
 
-@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+.section-title .accent { color: var(--cyan); }
 
-/* ══════════════════════════════════════
+.section-note {
+  font-family: var(--ff-mono);
+  font-size: 0.68rem; color: var(--grey2);
+  letter-spacing: 0.06em;
+  max-width: 280px; text-align: right;
+  line-height: 1.65;
+}
+
+/* reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+}
+.reveal.vis { opacity: 1; transform: none; }
+.d1{transition-delay:.08s;} .d2{transition-delay:.16s;} .d3{transition-delay:.24s;} .d4{transition-delay:.32s;}
+
+/* ════════════════════════════════════════════════
    ABOUT
-══════════════════════════════════════ */
-#about {
-  padding:7rem 3.5rem;
-  position:relative;
+════════════════════════════════════════════════ */
+#about { position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
+
+.about-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 320px;
 }
 
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6rem;
-  align-items:center;
+.about-col {
+  padding: 3rem 3.5rem;
+  border-right: 1px solid var(--border);
 }
+.about-col:last-child { border-right: none; }
 
-.about-visual {
-  position:relative;
+.about-col-tag {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem; color: var(--cyan);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.4rem;
 }
-
-.about-avatar-box {
-  width:100%;
-  aspect-ratio:4/5;
-  background:var(--ink3);
-  border-radius:2rem;
-  border:1px solid var(--line2);
-  display:flex;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;
-}
-
-.about-avatar-box::before {
-  content:'';
-  position:absolute;
-  top:-50%;left:-50%;
-  width:200%;height:200%;
-  background:conic-gradient(from 0deg, transparent 0deg, rgba(198,241,53,0.07) 60deg, transparent 120deg, rgba(77,159,255,0.05) 200deg, transparent 260deg);
-  animation:spinGrad 12s linear infinite;
-}
-
-@keyframes spinGrad{to{transform:rotate(360deg);}}
-
-.avatar-initials {
-  position:relative;z-index:1;
-  font-family:'Syne',sans-serif;
-  font-size:8rem;
-  font-weight:800;
-  color:var(--lime);
-  opacity:0.9;
-  letter-spacing:-0.05em;
-  text-shadow:0 0 80px rgba(198,241,53,0.3);
-}
-
-.about-stat-card {
-  position:absolute;
-  background:var(--ink2);
-  border:1px solid var(--line2);
-  border-radius:1rem;
-  padding:1.25rem 1.5rem;
-  backdrop-filter:blur(20px);
-}
-
-.about-stat-card.card-1 {
-  bottom:-2rem; right:-2rem;
-  width:200px;
-}
-
-.about-stat-card.card-2 {
-  top:-1.5rem; left:-1.5rem;
-  width:180px;
-}
-
-.stat-big {
-  font-family:'Syne',sans-serif;
-  font-size:2.5rem;
-  font-weight:800;
-  color:var(--lime);
-  line-height:1;
-  margin-bottom:0.2rem;
-}
-
-.stat-small-label {
-  font-size:0.75rem;
-  color:var(--muted);
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-}
-
-.about-content {}
-
-.section-tag {
-  display:inline-flex;align-items:center;gap:0.5rem;
-  font-size:0.72rem;
-  font-weight:700;
-  letter-spacing:0.15em;
-  text-transform:uppercase;
-  color:var(--lime);
-  margin-bottom:1.25rem;
-}
-
-.section-tag::before{
-  content:'';
-  width:24px;height:1.5px;
-  background:var(--lime);
-}
-
-.about-title {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2.5rem,4vw,3.8rem);
-  font-weight:800;
-  line-height:1.05;
-  letter-spacing:-0.025em;
-  margin-bottom:1.75rem;
-  color:var(--white);
-}
-
-.about-title em {
-  font-family:'Instrument Serif',serif;
-  font-style:italic;
-  font-weight:400;
-  color:var(--lime);
-}
+.about-col-tag::before { content: ''; width: 16px; height: 1px; background: var(--cyan); }
 
 .about-body {
-  color:var(--muted2);
-  font-size:1rem;
-  line-height:1.8;
-  margin-bottom:2.5rem;
-  font-weight:400;
+  font-size: 0.92rem; color: var(--grey);
+  line-height: 1.8; font-weight: 300;
+  margin-bottom: 1.25rem;
+}
+.about-body strong { color: var(--white); font-weight: 500; }
+
+.about-list { list-style: none; border-top: 1px solid var(--border); }
+.about-list li {
+  display: flex; justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.al-key {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem; color: var(--grey2);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.al-val { color: var(--white); font-weight: 500; }
+.al-val.live { color: var(--green); display: flex; align-items: center; gap: 0.4rem; }
+.al-val.live::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 6px var(--green);
+  animation: pulseGreen 2s infinite;
 }
 
-.about-body strong{color:var(--white);font-weight:500;}
+/* Terminal */
+.terminal-block {
+  background: var(--void2);
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  padding: 2rem;
+  border-left: 2px solid var(--cyan);
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.terminal-block::before {
+  content: '$ terminal_v2.0';
+  position: absolute; top: 1rem; right: 1.25rem;
+  font-size: 0.55rem; color: rgba(0,229,255,0.2);
+  letter-spacing: 0.08em;
+}
+.t-l { line-height: 2; }
+.t-p { color: var(--cyan); }
+.t-c { color: rgba(255,255,255,0.7); }
+.t-o { color: var(--grey2); }
+.t-g { color: var(--green); }
+.t-r { color: var(--red); }
+.t-cur {
+  display: inline-block; width: 7px; height: 13px;
+  background: var(--cyan);
+  animation: blink 1s step-end infinite;
+  vertical-align: middle; margin-left: 2px;
+}
+@keyframes blink { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
 
-.platform-row {
-  display:flex;gap:0.75rem;flex-wrap:wrap;
-  margin-bottom:2.5rem;
+/* ════════════════════════════════════════════════
+   SKILLS GRID
+════════════════════════════════════════════════ */
+#skills { position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: none;
 }
 
-.platform-chip {
-  background:var(--surface);
-  border:1px solid var(--line2);
-  color:var(--muted2);
-  padding:0.4rem 1rem;
-  border-radius:100px;
-  font-size:0.8rem;
-  font-weight:500;
-  transition:all 0.2s;
+.skill-block {
+  border-right: 1px solid var(--border);
+  padding: 2.5rem 2.25rem;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.skill-block:last-child { border-right: none; }
+.skill-block:hover { background: var(--panel); }
+
+.skill-block::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--cyan), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s cubic-bezier(.22,1,.36,1);
+}
+.skill-block:hover::after { transform: scaleX(1); }
+
+.skill-block-num {
+  font-family: var(--ff-display);
+  font-size: 3.5rem; font-weight: 800;
+  color: rgba(0,229,255,0.06);
+  line-height: 1; margin-bottom: 0.5rem;
+  transition: color .3s;
+}
+.skill-block:hover .skill-block-num { color: rgba(0,229,255,0.1); }
+
+.skill-block-name {
+  font-family: var(--ff-display);
+  font-size: 0.72rem; font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+.skill-block-sub {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem; color: var(--cyan);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
 }
 
-.platform-chip.active {
-  background:var(--lime-dim);
-  border-color:rgba(198,241,53,0.35);
-  color:var(--lime);
+.tech-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.tech-list li {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem; color: var(--grey2);
+  letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.tech-list li::before {
+  content: '→';
+  color: var(--cyan);
+  font-size: 0.55rem; flex-shrink: 0;
 }
 
-/* ══════════════════════════════════════
-   SKILLS
-══════════════════════════════════════ */
-#skills {
-  padding:6rem 3.5rem;
-  background:var(--ink2);
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+/* ════════════════════════════════════════════════
+   PROJECTS — SLIDER CARDS
+════════════════════════════════════════════════ */
+#projects { position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-top: none;
+  padding: 2px;
 }
 
-.skills-header {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:4rem;
-  align-items:end;
-  margin-bottom:4rem;
+.proj-card {
+  background: var(--void3);
+  overflow: hidden;
+  position: relative;
 }
 
-.skills-title {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2.5rem,4vw,3.8rem);
-  font-weight:800;
-  line-height:1.05;
-  letter-spacing:-0.025em;
+/* Slider wrapper */
+.proj-slider {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: var(--panel2);
+  border-bottom: 1px solid var(--border);
 }
 
-.skills-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
-
-.skills-intro {
-  color:var(--muted2);
-  font-size:0.95rem;
-  line-height:1.75;
-  font-weight:400;
+.proj-slides {
+  display: flex;
+  height: 100%;
+  transition: transform .5s cubic-bezier(.22,1,.36,1);
 }
 
-.skills-bento {
-  display:grid;
-  grid-template-columns:repeat(4, 1fr);
-  grid-template-rows:auto auto;
-  gap:1rem;
+.proj-slide {
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
 }
 
-.skill-tile {
-  background:var(--ink3);
-  border:1px solid var(--line);
-  border-radius:var(--r2);
-  padding:2rem;
-  transition:border-color 0.3s, transform 0.3s, background 0.3s;
-  position:relative;overflow:hidden;
+/* Prev/Next buttons */
+.slide-btn {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(11,14,20,0.8);
+  border: 1px solid var(--border2);
+  color: var(--cyan);
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background .2s;
+  backdrop-filter: blur(8px);
 }
+.slide-btn:hover { background: var(--cyan); color: var(--void); }
+.slide-btn.prev { left: 0.75rem; }
+.slide-btn.next { right: 0.75rem; }
 
-.skill-tile::before {
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;
-  height:2px;
-  background:var(--lime);
-  transform:scaleX(0);
-  transform-origin:left;
-  transition:transform 0.4s;
+/* Slide dots */
+.slide-dots {
+  position: absolute; bottom: 0.75rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 0.4rem; z-index: 10;
 }
-
-.skill-tile:hover {
-  border-color:var(--line2);
-  transform:translateY(-4px);
-  background:var(--surface);
+.sdot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(0,229,255,0.3);
+  cursor: pointer;
+  transition: background .2s, transform .2s;
 }
+.sdot.active { background: var(--cyan); transform: scale(1.4); }
 
-.skill-tile:hover::before{transform:scaleX(1);}
-
-.skill-tile.wide {grid-column:span 2;}
-.skill-tile.tall {grid-row:span 2;}
-
-.tile-icon {
-  font-size:1.5rem;
-  margin-bottom:1rem;
-  display:block;
+/* Project info */
+.proj-info {
+  padding: 1.75rem 2rem;
 }
-
-.tile-name {
-  font-family:'Syne',sans-serif;
-  font-size:1.1rem;
-  font-weight:700;
-  color:var(--white);
-  margin-bottom:0.75rem;
+.proj-meta-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.75rem;
 }
-
-.tile-tags {
-  display:flex;flex-wrap:wrap;gap:0.4rem;
-}
-
-.tile-tag {
-  background:rgba(255,255,255,0.05);
-  border:1px solid var(--line);
-  color:var(--muted2);
-  padding:0.2rem 0.6rem;
-  border-radius:4px;
-  font-size:0.72rem;
-  font-weight:500;
-  letter-spacing:0.03em;
-}
-
-.tile-tag.lime {
-  background:var(--lime-dim);
-  border-color:rgba(198,241,53,0.25);
-  color:var(--lime);
-}
-
-.tile-tag.blue {
-  background:rgba(77,159,255,0.08);
-  border-color:rgba(77,159,255,0.2);
-  color:var(--blue);
-}
-
-.tile-tag.orange {
-  background:rgba(255,108,62,0.08);
-  border-color:rgba(255,108,62,0.2);
-  color:var(--orange);
-}
-
-.tile-tag.purple {
-  background:rgba(168,85,247,0.08);
-  border-color:rgba(168,85,247,0.2);
-  color:var(--purple);
-}
-
-/* ══════════════════════════════════════
-   PROJECTS
-══════════════════════════════════════ */
-#projects {
-  padding:6rem 3.5rem;
-}
-
-.projects-header {
-  display:flex;justify-content:space-between;align-items:flex-end;
-  margin-bottom:3.5rem;
-}
-
-.projects-title {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2.5rem,4vw,3.8rem);
-  font-weight:800;
-  line-height:1.05;
-  letter-spacing:-0.025em;
-}
-
-.projects-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
-
-.projects-count {
-  font-family:'Syne',sans-serif;
-  font-size:5rem;
-  font-weight:800;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(255,255,255,0.1);
-  line-height:1;
-}
-
-.projects-list {
-  display:flex;flex-direction:column;gap:1px;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
-
-.project-item {
-  display:grid;
-  grid-template-columns:5rem 1fr auto auto;
-  align-items:center;
-  gap:2rem;
-  padding:2rem 0;
-  border-bottom:1px solid var(--line);
-  cursor:pointer;
-  transition:padding 0.3s;
-  position:relative;
-}
-
-.project-item:last-child{border-bottom:none;}
-
-.project-item::before {
-  content:'';
-  position:absolute;
-  left:-3.5rem;right:-3.5rem;top:0;bottom:0;
-  background:var(--surface);
-  opacity:0;
-  transition:opacity 0.3s;
-  z-index:-1;
-}
-
-.project-item:hover::before{opacity:1;}
-.project-item:hover{padding-left:1rem;padding-right:1rem;}
-
 .proj-num {
-  font-family:'Syne',sans-serif;
-  font-size:0.72rem;
-  font-weight:600;
-  color:var(--muted);
-  letter-spacing:0.1em;
+  font-family: var(--ff-mono);
+  font-size: 0.58rem; color: var(--cyan);
+  letter-spacing: 0.15em;
 }
-
-.proj-info {}
-
-.proj-name {
-  font-family:'Syne',sans-serif;
-  font-size:1.5rem;
-  font-weight:700;
-  color:var(--white);
-  margin-bottom:0.3rem;
-  transition:color 0.2s;
+.proj-type-badge {
+  font-family: var(--ff-mono);
+  font-size: 0.55rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid;
 }
+.badge-hw { border-color: var(--amber); color: var(--amber); }
+.badge-sw { border-color: var(--cyan); color: var(--cyan); }
+.badge-iot { border-color: var(--green); color: var(--green); }
+.badge-alarm { border-color: var(--red); color: var(--red); }
 
-.project-item:hover .proj-name{color:var(--lime);}
+.proj-title {
+  font-family: var(--ff-display);
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  transition: color .2s;
+}
+.proj-card:hover .proj-title { color: var(--cyan); }
 
 .proj-desc {
-  font-size:0.85rem;
-  color:var(--muted);
-  font-weight:400;
+  font-size: 0.82rem; color: var(--grey2);
+  line-height: 1.65; font-weight: 300;
+  margin-bottom: 1.25rem;
 }
 
-.proj-cat {
-  font-size:0.75rem;
-  font-weight:600;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:var(--muted2);
-  background:var(--surface2);
-  border:1px solid var(--line);
-  padding:0.3rem 0.8rem;
-  border-radius:4px;
-  white-space:nowrap;
+.proj-tags {
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+}
+.proj-tag {
+  background: rgba(0,229,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--grey2);
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  padding: 0.18rem 0.5rem;
+  letter-spacing: 0.05em;
 }
 
-.proj-arrow {
-  width:40px;height:40px;
-  border:1px solid var(--line2);
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--muted2);
-  font-size:1rem;
-  transition:all 0.3s;
-  flex-shrink:0;
+/* ════════════════════════════════════════════════
+   SVG ILLUSTRATIONS for project slides
+════════════════════════════════════════════════ */
+/* These are the SVG screens shown inside each slide */
+.slide-svg-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.slide-svg-wrap svg {
+  max-width: 100%;
+  max-height: 100%;
 }
 
-.project-item:hover .proj-arrow {
-  background:var(--lime);
-  border-color:var(--lime);
-  color:var(--ink);
-  transform:rotate(45deg);
-}
+/* Slide backgrounds */
+.slide-bg-1 { background: linear-gradient(135deg, #0a1520 0%, #071223 100%); }
+.slide-bg-2 { background: linear-gradient(135deg, #0f0f0f 0%, #151515 100%); }
+.slide-bg-3 { background: linear-gradient(135deg, #0d1a0d 0%, #071207 100%); }
+.slide-bg-4 { background: linear-gradient(135deg, #1a0d0d 0%, #120707 100%); }
+.slide-bg-5 { background: linear-gradient(135deg, #0f0a1a 0%, #0a0714 100%); }
+.slide-bg-6 { background: linear-gradient(135deg, #0d0d14 0%, #080810 100%); }
 
-/* ══════════════════════════════════════
-   SERVICES / PRICING
-══════════════════════════════════════ */
-#services {
-  padding:6rem 3.5rem;
-  background:var(--ink2);
-  border-top:1px solid var(--line);
-}
-
-.services-header {
-  text-align:center;
-  margin-bottom:4rem;
-}
-
-.services-title {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2.5rem,4vw,3.8rem);
-  font-weight:800;
-  line-height:1.1;
-  letter-spacing:-0.025em;
-  margin-bottom:1rem;
-}
-
-.services-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
-
-.services-sub {
-  color:var(--muted2);
-  font-size:1rem;
-  max-width:500px;
-  margin:0 auto;
-  font-weight:400;
-  line-height:1.7;
-}
-
-.pricing-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1.25rem;
-  max-width:1100px;
-  margin:0 auto;
-}
-
-.price-card {
-  background:var(--ink3);
-  border:1px solid var(--line);
-  border-radius:var(--r3);
-  padding:2.5rem 2.25rem;
-  position:relative;
-  transition:transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-  overflow:hidden;
-  display:flex;flex-direction:column;
-}
-
-.price-card::after {
-  content:'';
-  position:absolute;
-  bottom:0;left:0;right:0;
-  height:3px;
-  background:linear-gradient(to right, transparent, var(--lime), transparent);
-  opacity:0;
-  transition:opacity 0.3s;
-}
-
-.price-card:hover {
-  transform:translateY(-8px);
-  border-color:var(--line2);
-  box-shadow:0 30px 80px rgba(0,0,0,0.5);
-}
-
-.price-card:hover::after{opacity:1;}
-
-.price-card.featured {
-  background:var(--lime);
-  border-color:var(--lime);
-}
-
-.price-card.featured::after{display:none;}
-
-.featured-tag {
-  position:absolute;
-  top:2rem;right:2rem;
-  background:rgba(0,0,0,0.15);
-  color:var(--ink);
-  padding:0.25rem 0.75rem;
-  border-radius:100px;
-  font-size:0.7rem;
-  font-weight:700;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-}
-
-.price-tier {
-  font-size:0.72rem;
-  font-weight:700;
-  letter-spacing:0.15em;
-  text-transform:uppercase;
-  color:var(--muted);
-  margin-bottom:1.5rem;
-}
-
-.price-card.featured .price-tier{color:rgba(0,0,0,0.5);}
-
-.price-number {
-  margin-bottom:0.25rem;
-}
-
-.price-pkr {
-  font-family:'Syne',sans-serif;
-  font-size:0.85rem;
-  color:var(--muted2);
-  font-weight:600;
-  vertical-align:top;
-  margin-top:0.5rem;
-  display:inline-block;
-}
-
-.price-card.featured .price-pkr{color:rgba(0,0,0,0.5);}
-
-.price-amount {
-  font-family:'Syne',sans-serif;
-  font-size:3rem;
-  font-weight:800;
-  color:var(--white);
-  letter-spacing:-0.03em;
-  line-height:1;
-}
-
-.price-card.featured .price-amount{color:var(--ink);}
-
-.price-note {
-  font-size:0.8rem;
-  color:var(--muted);
-  margin-bottom:2rem;
-  font-weight:400;
-}
-
-.price-card.featured .price-note{color:rgba(0,0,0,0.5);}
-
-.price-name {
-  font-family:'Syne',sans-serif;
-  font-size:1.4rem;
-  font-weight:800;
-  color:var(--white);
-  margin-bottom:0.4rem;
-}
-
-.price-card.featured .price-name{color:var(--ink);}
-
-.price-tagline {
-  font-size:0.85rem;
-  color:var(--muted2);
-  margin-bottom:2rem;
-  font-weight:400;
-}
-
-.price-card.featured .price-tagline{color:rgba(0,0,0,0.55);}
-
-.price-divider {
-  height:1px;
-  background:var(--line);
-  margin-bottom:1.75rem;
-}
-
-.price-card.featured .price-divider{background:rgba(0,0,0,0.12);}
-
-.price-features {
-  list-style:none;
-  flex:1;
-  margin-bottom:2rem;
-}
-
-.price-features li {
-  display:flex;align-items:flex-start;gap:0.75rem;
-  font-size:0.88rem;
-  color:var(--muted2);
-  padding:0.45rem 0;
-  font-weight:400;
-  line-height:1.5;
-}
-
-.price-card.featured .price-features li{color:rgba(0,0,0,0.7);}
-
-.price-features li .check {
-  color:var(--lime);
-  font-size:0.8rem;
-  flex-shrink:0;
-  margin-top:0.15rem;
-  font-weight:700;
-}
-
-.price-card.featured .price-features li .check{color:var(--ink);}
-
-.price-features li.dim .check{color:var(--muted);}
-.price-features li.dim{opacity:0.5;}
-
-.btn-price {
-  display:block;
-  text-align:center;
-  padding:1rem;
-  border-radius:100px;
-  font-weight:700;
-  font-size:0.85rem;
-  letter-spacing:0.04em;
-  text-decoration:none;
-  transition:all 0.25s;
-  cursor:pointer;
-  border:none;
-}
-
-.btn-price.outline {
-  background:transparent;
-  border:1px solid var(--line2);
-  color:var(--white);
-}
-
-.btn-price.outline:hover {
-  border-color:var(--lime);
-  color:var(--lime);
-  background:var(--lime-dim);
-}
-
-.btn-price.dark {
-  background:var(--ink);
-  color:var(--lime);
-}
-
-.btn-price.dark:hover{
-  background:var(--ink2);
-  box-shadow:0 8px 30px rgba(0,0,0,0.4);
-}
-
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════════════
    CONTACT
-══════════════════════════════════════ */
-#contact {
-  padding:6rem 3.5rem;
+════════════════════════════════════════════════ */
+#contact { position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
 }
 
-.contact-wrap {
-  display:grid;
-  grid-template-columns:1fr 1.1fr;
-  gap:5rem;
-  align-items:start;
+.contact-left {
+  padding: 3.5rem 4rem;
+  border-right: 1px solid var(--border);
 }
 
-.contact-left {}
-
-.contact-title {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2.5rem,4vw,3.8rem);
-  font-weight:800;
-  line-height:1.05;
-  letter-spacing:-0.025em;
-  margin-bottom:1.5rem;
+.contact-intro {
+  font-size: 0.92rem; color: var(--grey);
+  line-height: 1.8; max-width: 380px;
+  margin-bottom: 2.5rem; font-weight: 300;
 }
+.contact-intro strong { color: var(--white); font-weight: 500; }
 
-.contact-title em{color:var(--lime);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
-
-.contact-body {
-  color:var(--muted2);
-  font-size:0.95rem;
-  line-height:1.8;
-  margin-bottom:2.5rem;
-  font-weight:400;
-}
-
-.contact-links {
-  display:flex;flex-direction:column;gap:0.75rem;
-}
+.link-stack { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
 
 .c-link {
-  display:flex;align-items:center;gap:1rem;
-  padding:1rem 1.25rem;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  color:var(--muted2);
-  text-decoration:none;
-  font-size:0.88rem;
-  transition:all 0.25s;
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--grey); text-decoration: none;
+  transition: all .2s;
+  position: relative;
+}
+.c-link::after {
+  content: '↗';
+  position: absolute; right: 0;
+  color: var(--cyan);
+  font-size: 0.8rem;
+  opacity: 0; transform: translateY(4px);
+  transition: all .25s;
+}
+.c-link:hover::after { opacity: 1; transform: translateY(0); }
+.c-link:hover .c-link-label { color: var(--cyan); }
+
+.c-link-sq {
+  width: 38px; height: 38px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+  transition: border-color .2s, background .2s;
+}
+.c-link:hover .c-link-sq { border-color: var(--cyan); background: var(--cyan-dim); }
+
+.c-link-meta .c-link-type {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem; color: var(--grey2);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 0.1rem;
+}
+.c-link-meta .c-link-label {
+  font-size: 0.85rem; font-weight: 500;
+  color: var(--white);
+  transition: color .2s;
 }
 
-.c-link:hover {
-  border-color:rgba(198,241,53,0.3);
-  background:var(--lime-dim);
-  color:var(--lime);
+/* Form */
+.contact-right {
+  padding: 3.5rem;
+  background: var(--void2);
 }
 
-.c-link-icon {
-  width:36px;height:36px;
-  border-radius:8px;
-  background:var(--ink3);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1rem;
-  flex-shrink:0;
+.form-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  position: relative;
+}
+.form-wrap::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--cyan), var(--green), var(--red));
+}
+/* top-right corner mark */
+.form-wrap::after {
+  content: '';
+  position: absolute; top: -1px; right: -1px;
+  width: 10px; height: 10px;
+  border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan);
 }
 
-/* form */
-.contact-form-wrap {
-  background:var(--ink2);
-  border:1px solid var(--line);
-  border-radius:var(--r3);
-  padding:2.75rem;
-  position:relative;overflow:hidden;
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.f-group { margin-bottom: 1rem; }
+.f-label {
+  display: block;
+  font-family: var(--ff-mono);
+  font-size: 0.58rem; color: var(--grey2);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.f-input, .f-select, .f-textarea {
+  width: 100%;
+  background: var(--void3);
+  border: 1px solid var(--border);
+  padding: 0.75rem 0.9rem;
+  color: var(--white);
+  font-family: var(--ff-body);
+  font-size: 0.88rem; font-weight: 300;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  appearance: none;
+}
+.f-input:focus, .f-select:focus, .f-textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0,229,255,0.06);
+}
+.f-input::placeholder, .f-textarea::placeholder { color: var(--grey2); }
+.f-textarea { resize: vertical; min-height: 100px; font-family: var(--ff-body); }
+.f-select option { background: var(--panel); }
+
+.btn-submit {
+  width: 100%;
+  padding: 1rem;
+  background: var(--cyan);
+  color: var(--void);
+  border: none;
+  font-family: var(--ff-display);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  cursor: pointer;
+  transition: all .25s;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  box-shadow: 0 0 0 rgba(0,229,255,0);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.btn-submit:hover {
+  background: var(--white);
+  box-shadow: 0 0 40px rgba(0,229,255,0.3);
+  transform: translateY(-1px);
 }
 
-.contact-form-wrap::before {
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;height:2px;
-  background:linear-gradient(to right, var(--lime), var(--blue), var(--purple));
-}
-
-.form-label {
-  display:block;
-  font-size:0.72rem;
-  font-weight:700;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--muted);
-  margin-bottom:0.5rem;
-}
-
-.form-group{margin-bottom:1.25rem;}
-
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-
-.form-input, .form-textarea, .form-select {
-  width:100%;
-  background:var(--ink3);
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  padding:0.85rem 1rem;
-  color:var(--white);
-  font-family:'Cabinet Grotesk',sans-serif;
-  font-size:0.9rem;
-  font-weight:400;
-  outline:none;
-  transition:border-color 0.2s, box-shadow 0.2s;
-  appearance:none;
-}
-
-.form-input:focus, .form-textarea:focus, .form-select:focus {
-  border-color:rgba(198,241,53,0.4);
-  box-shadow:0 0 0 3px rgba(198,241,53,0.06);
-}
-
-.form-input::placeholder,.form-textarea::placeholder{color:var(--muted);}
-
-.form-textarea{resize:vertical;min-height:110px;}
-.form-select option{background:var(--ink3);}
-
-.form-submit {
-  width:100%;
-  padding:1rem;
-  background:var(--lime);
-  color:var(--ink);
-  border:none;
-  border-radius:100px;
-  font-family:'Syne',sans-serif;
-  font-size:0.9rem;
-  font-weight:800;
-  letter-spacing:0.05em;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:all 0.25s;
-  display:flex;align-items:center;justify-content:center;gap:0.5rem;
-  box-shadow:0 0 40px rgba(198,241,53,0);
-}
-
-.form-submit:hover {
-  background:var(--lime2);
-  box-shadow:0 8px 50px rgba(198,241,53,0.3);
-  transform:translateY(-2px);
-}
-
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════════════
    FOOTER
-══════════════════════════════════════ */
+════════════════════════════════════════════════ */
 footer {
-  border-top:1px solid var(--line);
-  padding:2rem 3.5rem;
-  display:flex;justify-content:space-between;align-items:center;
+  background: var(--void2);
+  border-top: 1px solid var(--border);
+  padding: 1.8rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 1;
 }
-
 .footer-brand {
-  font-family:'Syne',sans-serif;
-  font-size:0.95rem;
-  font-weight:800;
-  color:var(--white);
+  font-family: var(--ff-display);
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--white); letter-spacing: 0.08em;
+}
+.footer-brand span { color: var(--cyan); }
+.footer-copy {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem; color: var(--grey2);
+  letter-spacing: 0.08em;
 }
 
-.footer-brand span{color:var(--lime);}
-
-.footer-right {
-  font-size:0.78rem;
-  color:var(--muted);
-}
-
-/* ══════════════════════════════════════
-   ANIMATIONS
-══════════════════════════════════════ */
-.reveal {
-  opacity:0;
-  transform:translateY(40px);
-  transition:opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
-}
-
-.reveal.in{opacity:1;transform:translateY(0);}
-
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════════════
    RESPONSIVE
-══════════════════════════════════════ */
-@media(max-width:900px){
-  nav{padding:1.25rem 1.5rem;}
-  .nav-links{display:none;}
-  #hero,#about,#skills,#services,#projects,#contact{padding-left:1.5rem;padding-right:1.5rem;}
-  .hero-meta{flex-direction:column;align-items:flex-start;}
-  .about-grid,.skills-header,.contact-wrap,.projects-header{grid-template-columns:1fr;gap:2.5rem;}
-  .about-avatar-box{aspect-ratio:16/9;}
-  .about-stat-card.card-1{bottom:-1rem;right:0;}
-  .about-stat-card.card-2{display:none;}
-  .skills-bento{grid-template-columns:1fr 1fr;}
-  .skill-tile.wide{grid-column:span 2;}
-  .pricing-grid{grid-template-columns:1fr;}
-  .form-row{grid-template-columns:1fr;}
-  footer{flex-direction:column;gap:1rem;text-align:center;}
-  .project-item{grid-template-columns:3rem 1fr auto;gap:1rem;}
-  .proj-cat{display:none;}
+════════════════════════════════════════════════ */
+@media(max-width:1024px){
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 2.5rem 1.5rem 2rem; }
+  .hero-right { display: none; }
+  .section-header { padding: 2.5rem 1.5rem 2rem; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .section-note { text-align: left; }
+  .about-cols { grid-template-columns: 1fr; }
+  .about-col { border-right: none; border-bottom: 1px solid var(--border); }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .skill-block { border-bottom: 1px solid var(--border); }
+  .projects-grid { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-left { padding: 2.5rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
+  .contact-right { padding: 2.5rem 1.5rem; }
+  .f-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 0.75rem; padding: 1.5rem; text-align: center; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .scroll-pill { display: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- Custom Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<!-- Cursors -->
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
 
-<!-- ─── NAV ─── -->
+<!-- ═══════════════════ NAV ═══════════════════ -->
 <nav>
-  <a href="#hero" class="nav-brand">
-    <span>SK Dev Studio</span>
-    <span class="logo-badge">Open</span>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-sq">SK</div>
+    <div class="nav-logo-text">
+      SK DEV STUDIO
+      <small>shahzaib khan · engineer</small>
+    </div>
   </a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#services">Pricing</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="#contact" class="nav-hire">Hire Me →</a>
+  <div class="nav-status">
+    <div class="pulse-dot"></div>
+    System Online · PK
+  </div>
 </nav>
 
-<!-- ─── HERO ─── -->
+<!-- ═══════════════════ HERO ═══════════════════ -->
 <section id="hero">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-orb"></div>
-  <div class="hero-orb2"></div>
+  <!-- Circuit SVG background -->
+  <div class="circuit-bg">
+    <svg viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#00E5FF" stroke-width="0.5">
+      <line x1="100" y1="0" x2="100" y2="900"/><line x1="280" y1="0" x2="280" y2="900"/>
+      <line x1="560" y1="0" x2="560" y2="900"/><line x1="840" y1="0" x2="840" y2="900"/>
+      <line x1="1120" y1="0" x2="1120" y2="900"/><line x1="1300" y1="0" x2="1300" y2="900"/>
+      <line x1="0" y1="150" x2="1400" y2="150"/><line x1="0" y1="350" x2="1400" y2="350"/>
+      <line x1="0" y1="550" x2="1400" y2="550"/><line x1="0" y1="750" x2="1400" y2="750"/>
+      <circle cx="100" cy="150" r="4" fill="#00E5FF"/>
+      <circle cx="280" cy="350" r="4" fill="#00E5FF"/>
+      <circle cx="560" cy="150" r="4" fill="#00E5FF"/>
+      <circle cx="840" cy="550" r="4" fill="#00E5FF"/>
+      <circle cx="1120" cy="350" r="4" fill="#00E5FF"/>
+      <circle cx="100" cy="550" r="3" fill="#00E5FF"/>
+      <circle cx="560" cy="750" r="3" fill="#00E5FF"/>
+      <circle cx="1300" cy="150" r="3" fill="#00E5FF"/>
+      <path d="M100 150 L280 150 L280 350" stroke-dasharray="4 4"/>
+      <path d="M560 150 L840 150 L840 350 L1120 350"/>
+      <path d="M100 550 L280 550 L280 750 L560 750"/>
+      <rect x="380" y="240" width="60" height="30" stroke-width="1"/>
+      <rect x="650" y="440" width="60" height="30" stroke-width="1"/>
+      <rect x="200" y="640" width="60" height="30" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="hero-glow"></div>
 
-  <div class="hero-content">
-    <div class="hero-eyebrow">
-      <span class="dot"></span>
-      Available for Freelance · Upwork & Fiverr
-    </div>
-
-    <h1 class="hero-headline">
-      <span class="line1">Shahzaib</span>
-      <span class="line2">Khan</span>
-      <span class="line3">Computer Engineer &amp; Full-Stack Developer</span>
+  <div class="hero-left">
+    <div class="hero-tag">Computer Engineering Portfolio · 2026</div>
+    <h1 class="hero-name">
+      <span class="first">Shahzaib</span>
+      <span class="last" data-text="Khan">Khan</span>
     </h1>
-
-    <div class="hero-meta">
+    <div class="hero-role">
+      <span class="cyan">{ </span>FULL STACK · Python · MATLAB · Embedded Systems<span class="cyan"> }</span>
+    </div>
+    <div class="hero-bottom">
       <p class="hero-desc">
-        I build <strong>end-to-end digital solutions</strong> — from pixel-perfect MERN web apps and Python automation pipelines to MATLAB signal processing and embedded hardware systems.
+        Building <strong>end-to-end engineering solutions</strong> — from full-stack web platforms and automation systems to signal processing algorithms and embedded hardware. One engineer. Complete stack.
       </p>
-      <div class="hero-actions">
-        <a href="#services" class="btn-lime">View Packages ↘</a>
-        <a href="#projects" class="btn-ghost">See Work</a>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-cyan">View Work ↘</a>
+        <a href="#contact" class="btn-wire">Contact</a>
       </div>
     </div>
   </div>
 
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-    Scroll
+  <div class="hero-right">
+    <div class="hero-panel-dark">
+      <div class="panel-sys-label">sys_profile.exe</div>
+      <div class="sys-metric">
+        <div class="sys-metric-val">95+</div>
+        <div class="sys-metric-label">Projects Delivered</div>
+      </div>
+      <div class="panel-hr"></div>
+      <div class="sys-metric">
+        <div class="sys-metric-val">9</div>
+        <div class="sys-metric-label">Engineering Domains</div>
+      </div>
+      <div class="panel-hr"></div>
+      <div class="sys-metric" style="margin-bottom:0;">
+        <div class="sys-metric-val">&lt;24h</div>
+        <div class="sys-metric-label">Response Time</div>
+      </div>
+      <div class="panel-hr" style="margin-top:1.5rem;"></div>
+      <div class="skill-pills">
+        <span class="skill-pill">MERN</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">MATLAB</span>
+        <span class="skill-pill">Arduino</span>
+        <span class="skill-pill">PCB Design</span>
+        <span class="skill-pill">FastAPI</span>
+        <span class="skill-pill">Embedded C</span>
+        <span class="skill-pill">IoT</span>
+      </div>
+    </div>
+    <div class="hero-panel-bottom">
+      <div class="panel-avail-text">
+        <span>OPEN TO WORK</span>
+        Upwork · Direct Hire · Remote
+      </div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B0E14" stroke-width="2" stroke-linecap="square"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="5 5 19 5 19 19"/></svg>
+    </div>
+  </div>
+
+  <div class="scroll-pill">
+    <div class="scroll-pill-line"></div>
+    <span class="scroll-text">Scroll</span>
   </div>
 </section>
 
-<!-- ─── TICKER ─── -->
-<div class="ticker" aria-hidden="true">
+<!-- ═══════════════════ TICKER ═══════════════════ -->
+<div class="ticker-bar">
   <div class="ticker-inner">
-    <span class="ticker-item">MERN Stack</span>
-    <span class="ticker-item">Python Automation</span>
-    <span class="ticker-item">REST APIs</span>
-    <span class="ticker-item">MATLAB DSP</span>
-    <span class="ticker-item">Embedded Systems</span>
-    <span class="ticker-item">Circuit Design</span>
-    <span class="ticker-item">Web Scraping</span>
-    <span class="ticker-item">IoT Development</span>
-    <span class="ticker-item">MERN Stack</span>
-    <span class="ticker-item">Python Automation</span>
-    <span class="ticker-item">REST APIs</span>
-    <span class="ticker-item">MATLAB DSP</span>
-    <span class="ticker-item">Embedded Systems</span>
-    <span class="ticker-item">Circuit Design</span>
-    <span class="ticker-item">Web Scraping</span>
-    <span class="ticker-item">IoT Development</span>
+    <span class="ticker-item">MERN Stack <span class="sep">◆</span></span>
+    <span class="ticker-item">Python Automation <span class="sep">◆</span></span>
+    <span class="ticker-item">REST APIs <span class="sep">◆</span></span>
+    <span class="ticker-item">MATLAB DSP <span class="sep">◆</span></span>
+    <span class="ticker-item">Embedded C <span class="sep">◆</span></span>
+    <span class="ticker-item">PCB Design <span class="sep">◆</span></span>
+    <span class="ticker-item">IoT Systems <span class="sep">◆</span></span>
+    <span class="ticker-item">Circuit Design <span class="sep">◆</span></span>
+    <span class="ticker-item">MERN Stack <span class="sep">◆</span></span>
+    <span class="ticker-item">Python Automation <span class="sep">◆</span></span>
+    <span class="ticker-item">REST APIs <span class="sep">◆</span></span>
+    <span class="ticker-item">MATLAB DSP <span class="sep">◆</span></span>
+    <span class="ticker-item">Embedded C <span class="sep">◆</span></span>
+    <span class="ticker-item">PCB Design <span class="sep">◆</span></span>
+    <span class="ticker-item">IoT Systems <span class="sep">◆</span></span>
+    <span class="ticker-item">Circuit Design <span class="sep">◆</span></span>
   </div>
 </div>
 
-<!-- ─── ABOUT ─── -->
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
 <section id="about">
-  <div class="about-grid">
-    <div class="about-visual reveal">
-      <div class="about-avatar-box">
-        <div class="avatar-initials">SK</div>
-      </div>
-      <div class="about-stat-card card-1">
-        <div class="stat-big">90+</div>
-        <div class="stat-small-label">Projects Delivered</div>
-      </div>
-      <div class="about-stat-card card-2">
-        <div class="stat-big">7+</div>
-        <div class="stat-small-label">Tech Domains</div>
-      </div>
+  <div class="section-header reveal">
+    <div>
+      <div class="section-id">01 · About</div>
+      <div class="section-title">WHO I <span class="accent">AM</span></div>
     </div>
-
-    <div class="about-content reveal" style="transition-delay:0.15s">
-      <div class="section-tag">About Me</div>
-      <h2 class="about-title">Engineering ideas<br>into <em>reality</em></h2>
-      <p class="about-body">
-        I'm a <strong>Computer Engineering student</strong> who lives at the intersection of software and hardware. I build full-stack web applications with the MERN stack, Python automation systems, MATLAB signal processing tools, and embedded hardware — making me a rare engineer who can take a project from concept to deployment across the full stack.
-      </p>
-      <p class="about-body">
-        Currently active on <strong>Upwork and Fiverr</strong>, delivering professional, on-time solutions with clean code, full documentation, and post-delivery support for every client.
-      </p>
-      <div class="platform-row">
-        <span class="platform-chip active">✦ Upwork</span>
-        <span class="platform-chip active">✦ Fiverr</span>
-        <span class="platform-chip">Direct Hire</span>
-        <span class="platform-chip">Freelancer.com</span>
+    <div class="section-note">Computer Engineer · Karachi, Pakistan · Available for remote projects worldwide</div>
+  </div>
+  <div class="about-cols">
+    <div class="about-col reveal">
+      <div class="about-col-tag">Profile</div>
+      <p class="about-body">I'm a <strong>Computer Engineer</strong> who engineers at the intersection of software and hardware. I build full-stack web apps, Python automation pipelines, MATLAB signal processors, and embedded circuits — all at professional level.</p>
+      <p class="about-body">My superpower is range: I can architect a <strong>React dashboard</strong> in the morning, tune a <strong>DSP filter</strong> in the afternoon, and layout a <strong>PCB schematic</strong> in the evening. Full-system thinking.</p>
+    </div>
+    <div class="about-col reveal d1">
+      <div class="about-col-tag">Details</div>
+      <ul class="about-list">
+        <li><span class="al-key">Name</span><span class="al-val">Shahzaib Khan</span></li>
+        <li><span class="al-key">Degree</span><span class="al-val">B.E. Computer Engineering</span></li>
+        <li><span class="al-key">Location</span><span class="al-val">Karachi, Pakistan 🇵🇰</span></li>
+        <li><span class="al-key">Domains</span><span class="al-val">SW + HW + DSP + IoT</span></li>
+        <li><span class="al-key">Hire Via</span><span class="al-val">Upwork · Direct</span></li>
+        <li><span class="al-key">Response</span><span class="al-val">&lt; 24 hours</span></li>
+        <li><span class="al-key">Status</span><span class="al-val live">Available Now</span></li>
+      </ul>
+    </div>
+    <div class="about-col reveal d2" style="padding:0; border-right:none;">
+      <div class="terminal-block">
+        <div class="t-l"><span class="t-p">$ </span><span class="t-c">init portfolio</span></div>
+        <div class="t-l t-o">Loading modules...</div>
+        <div class="t-l">&nbsp;</div>
+        <div class="t-l"><span class="t-p">→ </span>name: <span class="t-g">Shahzaib Khan</span></div>
+        <div class="t-l"><span class="t-p">→ </span>stack: <span class="t-g">MERN · Python · MATLAB</span></div>
+        <div class="t-l"><span class="t-p">→ </span>hardware: <span class="t-g">Arduino · PCB · C</span></div>
+        <div class="t-l">&nbsp;</div>
+        <div class="t-l"><span class="t-p">$ </span><span class="t-c">projects --list</span></div>
+        <div class="t-l t-g">✔ Confetti Auto Dustbin</div>
+        <div class="t-l t-g">✔ RC Car (Custom Build)</div>
+        <div class="t-l t-g">✔ Fire Alarm System</div>
+        <div class="t-l t-g">✔ E-Commerce Platform</div>
+        <div class="t-l">&nbsp;</div>
+        <div class="t-l"><span class="t-p">$ </span><span class="t-c">status</span></div>
+        <div class="t-l t-g">● AVAILABLE FOR HIRE</div>
+        <div class="t-l"><span class="t-p">$ </span><span class="t-cur"></span></div>
       </div>
-      <a href="#contact" class="btn-lime">Start a Project →</a>
     </div>
   </div>
 </section>
 
-<!-- ─── SKILLS ─── -->
+<!-- ═══════════════════ SKILLS ═══════════════════ -->
 <section id="skills">
-  <div class="skills-header reveal">
+  <div class="section-header reveal">
     <div>
-      <div class="section-tag">Technical Skills</div>
-      <h2 class="skills-title">What I'm<br><em>built with</em></h2>
+      <div class="section-id">02 · Skills</div>
+      <div class="section-title">TECH <span class="accent">STACK</span></div>
     </div>
-    <p class="skills-intro">Four distinct technical domains — full-stack web development, automation, signal processing, and embedded systems — packaged into one engineer who can build the entire product.</p>
+    <div class="section-note">Four engineering domains. One developer. Complete end-to-end capability.</div>
   </div>
-
-  <div class="skills-bento">
-    <div class="skill-tile wide reveal">
-      <span class="tile-icon">⚛️</span>
-      <div class="tile-name">MERN Stack Development</div>
-      <div class="tile-tags">
-        <span class="tile-tag lime">MongoDB</span>
-        <span class="tile-tag lime">Express.js</span>
-        <span class="tile-tag lime">React.js</span>
-        <span class="tile-tag lime">Node.js</span>
-        <span class="tile-tag">REST APIs</span>
-        <span class="tile-tag">JWT Auth</span>
-        <span class="tile-tag">Tailwind CSS</span>
-        <span class="tile-tag">Redux</span>
-        <span class="tile-tag">Next.js</span>
-      </div>
+  <div class="skills-grid">
+    <div class="skill-block reveal">
+      <div class="skill-block-num">01</div>
+      <div class="skill-block-name">MERN STACK</div>
+      <div class="skill-block-sub">Web Development</div>
+      <ul class="tech-list">
+        <li>MongoDB · Mongoose</li>
+        <li>Express.js · Node.js</li>
+        <li>React.js · Next.js</li>
+        <li>JWT Auth · Redux</li>
+        <li>Tailwind CSS · REST API</li>
+      </ul>
     </div>
-
-    <div class="skill-tile reveal" style="transition-delay:0.1s">
-      <span class="tile-icon">🐍</span>
-      <div class="tile-name">Python & APIs</div>
-      <div class="tile-tags">
-        <span class="tile-tag purple">FastAPI</span>
-        <span class="tile-tag purple">Flask</span>
-        <span class="tile-tag purple">Selenium</span>
-        <span class="tile-tag purple">Pandas</span>
-        <span class="tile-tag">NumPy</span>
-        <span class="tile-tag">Web Scraping</span>
-      </div>
+    <div class="skill-block reveal d1">
+      <div class="skill-block-num">02</div>
+      <div class="skill-block-name">PYTHON</div>
+      <div class="skill-block-sub">Automation &amp; APIs</div>
+      <ul class="tech-list">
+        <li>FastAPI · Flask</li>
+        <li>Selenium · Scrapy</li>
+        <li>Pandas · NumPy</li>
+        <li>Task Scheduling</li>
+        <li>PDF &amp; Email Bots</li>
+      </ul>
     </div>
-
-    <div class="skill-tile reveal" style="transition-delay:0.15s">
-      <span class="tile-icon">📡</span>
-      <div class="tile-name">MATLAB & DSP</div>
-      <div class="tile-tags">
-        <span class="tile-tag orange">MATLAB</span>
-        <span class="tile-tag orange">Simulink</span>
-        <span class="tile-tag orange">FFT</span>
-        <span class="tile-tag orange">Filter Design</span>
-        <span class="tile-tag">Image Processing</span>
-      </div>
+    <div class="skill-block reveal d2">
+      <div class="skill-block-num">03</div>
+      <div class="skill-block-name">MATLAB</div>
+      <div class="skill-block-sub">Signal Processing</div>
+      <ul class="tech-list">
+        <li>Simulink · FFT</li>
+        <li>Adaptive Filtering</li>
+        <li>Image Processing</li>
+        <li>DSP Toolbox</li>
+        <li>Control Systems</li>
+      </ul>
     </div>
-
-    <div class="skill-tile reveal" style="transition-delay:0.05s">
-      <span class="tile-icon">🔌</span>
-      <div class="tile-name">Embedded Systems</div>
-      <div class="tile-tags">
-        <span class="tile-tag blue">Arduino</span>
-        <span class="tile-tag blue">Embedded C</span>
-        <span class="tile-tag blue">Proteus</span>
-        <span class="tile-tag blue">PCB Design</span>
-        <span class="tile-tag">UART/SPI/I2C</span>
-      </div>
-    </div>
-
-    <div class="skill-tile reveal" style="transition-delay:0.2s">
-      <span class="tile-icon">🗄️</span>
-      <div class="tile-name">Cloud & DevOps</div>
-      <div class="tile-tags">
-        <span class="tile-tag">Firebase</span>
-        <span class="tile-tag">Docker</span>
-        <span class="tile-tag">Git/GitHub</span>
-        <span class="tile-tag">MySQL</span>
-        <span class="tile-tag">Postman</span>
-      </div>
-    </div>
-
-    <div class="skill-tile wide reveal" style="transition-delay:0.25s">
-      <span class="tile-icon">🎨</span>
-      <div class="tile-name">Frontend & Design</div>
-      <div class="tile-tags">
-        <span class="tile-tag lime">HTML5</span>
-        <span class="tile-tag lime">CSS3</span>
-        <span class="tile-tag lime">JavaScript</span>
-        <span class="tile-tag">TypeScript</span>
-        <span class="tile-tag">Figma</span>
-        <span class="tile-tag">Responsive Design</span>
-        <span class="tile-tag">Bootstrap</span>
-        <span class="tile-tag">GSAP</span>
-      </div>
+    <div class="skill-block reveal d3">
+      <div class="skill-block-num">04</div>
+      <div class="skill-block-name">EMBEDDED</div>
+      <div class="skill-block-sub">Hardware &amp; Firmware</div>
+      <ul class="tech-list">
+        <li>Arduino · AVR · 8051</li>
+        <li>Embedded C/C++</li>
+        <li>Proteus · KiCad</li>
+        <li>UART · SPI · I2C</li>
+        <li>PCB Design · MQTT</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ─── PROJECTS ─── -->
+<!-- ═══════════════════ PROJECTS ═══════════════════ -->
 <section id="projects">
-  <div class="projects-header reveal">
+  <div class="section-header reveal">
     <div>
-      <div class="section-tag">Portfolio</div>
-      <h2 class="projects-title">Selected<br><em>work</em></h2>
+      <div class="section-id">03 · Projects</div>
+      <div class="section-title">SELECTED <span class="accent">WORK</span></div>
     </div>
-    <div class="projects-count">06</div>
+    <div class="section-note">Hardware builds · Web systems · Automation tools · All shipped with full documentation.</div>
   </div>
 
-  <div class="projects-list">
-    <div class="project-item reveal">
-      <div class="proj-num">01</div>
-      <div class="proj-info">
-        <div class="proj-name">E-Commerce Platform</div>
-        <div class="proj-desc">Full-featured store with cart, Stripe payments, JWT auth & real-time order tracking</div>
+  <div class="projects-grid">
+
+    <!-- ── PROJECT 1: CONFETTI AUTO DUSTBIN ── -->
+    <div class="proj-card reveal">
+      <div class="proj-slider" data-current="0">
+        <div class="proj-slides" id="slides-1">
+          <!-- Slide 1: System Diagram -->
+          <div class="proj-slide slide-bg-1">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dustbin body -->
+                <rect x="130" y="80" width="120" height="110" rx="4" fill="#141C28" stroke="#00E5FF" stroke-width="1.5"/>
+                <rect x="125" y="72" width="130" height="16" rx="3" fill="#1C2A3A" stroke="#00E5FF" stroke-width="1"/>
+                <!-- Lid hinge -->
+                <rect x="178" y="64" width="24" height="12" rx="2" fill="#00E5FF" opacity="0.8"/>
+                <!-- Sensor beam -->
+                <line x1="50" y1="100" x2="130" y2="100" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <rect x="30" y="88" width="24" height="24" rx="2" fill="#1C2A3A" stroke="#FFB800" stroke-width="1"/>
+                <text x="42" y="103" font-family="JetBrains Mono" font-size="7" fill="#FFB800" text-anchor="middle">IR</text>
+                <!-- Arrow showing open -->
+                <path d="M190 72 L190 50" stroke="#00E5FF" stroke-width="1.5" marker-end="url(#arr)"/>
+                <defs>
+                  <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L6,3 z" fill="#00E5FF"/>
+                  </marker>
+                </defs>
+                <!-- Arduino board -->
+                <rect x="220" y="130" width="80" height="50" rx="3" fill="#0D2010" stroke="#00FF94" stroke-width="1"/>
+                <text x="260" y="150" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">ARDUINO</text>
+                <text x="260" y="162" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">UNO</text>
+                <!-- connection wires -->
+                <line x1="200" y1="130" x2="220" y2="155" stroke="#00FF94" stroke-width="1" opacity="0.5"/>
+                <!-- Motor driver -->
+                <rect x="60" y="140" width="55" height="30" rx="2" fill="#1A1030" stroke="#A855F7" stroke-width="1"/>
+                <text x="87" y="158" font-family="JetBrains Mono" font-size="6" fill="#A855F7" text-anchor="middle">SERVO</text>
+                <line x1="115" y1="155" x2="130" y2="100" stroke="#A855F7" stroke-width="1" opacity="0.5"/>
+                <!-- Label -->
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">SYSTEM ARCHITECTURE</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 2: Sensor circuit detail -->
+          <div class="proj-slide slide-bg-2">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Breadboard -->
+                <rect x="40" y="50" width="300" height="120" rx="4" fill="#131313" stroke="#333" stroke-width="1"/>
+                <text x="190" y="42" font-family="JetBrains Mono" font-size="8" fill="#5A6478" text-anchor="middle">BREADBOARD LAYOUT</text>
+                <!-- Rows of holes -->
+                <g opacity="0.3">
+                  <line x1="40" y1="80" x2="340" y2="80" stroke="#00E5FF" stroke-width="0.5"/>
+                  <line x1="40" y1="100" x2="340" y2="100" stroke="#00E5FF" stroke-width="0.5"/>
+                  <line x1="40" y1="120" x2="340" y2="120" stroke="#00E5FF" stroke-width="0.5"/>
+                  <line x1="40" y1="140" x2="340" y2="140" stroke="#00E5FF" stroke-width="0.5"/>
+                </g>
+                <!-- IR sensor -->
+                <rect x="60" y="88" width="40" height="24" rx="2" fill="#1C2A3A" stroke="#FFB800" stroke-width="1.5"/>
+                <text x="80" y="103" font-family="JetBrains Mono" font-size="7" fill="#FFB800" text-anchor="middle">IR</text>
+                <!-- Servo motor -->
+                <rect x="150" y="85" width="50" height="30" rx="2" fill="#1A1030" stroke="#A855F7" stroke-width="1.5"/>
+                <circle cx="195" cy="100" r="8" fill="none" stroke="#A855F7" stroke-width="1"/>
+                <text x="165" y="103" font-family="JetBrains Mono" font-size="6" fill="#A855F7">SERVO</text>
+                <!-- Power rails -->
+                <line x1="40" y1="60" x2="340" y2="60" stroke="#FF3B3B" stroke-width="2"/>
+                <line x1="40" y1="162" x2="340" y2="162" stroke="#0066FF" stroke-width="2"/>
+                <text x="350" y="63" font-family="JetBrains Mono" font-size="7" fill="#FF3B3B">5V</text>
+                <text x="350" y="165" font-family="JetBrains Mono" font-size="7" fill="#4488FF">GND</text>
+                <!-- Arduino pins -->
+                <rect x="255" y="82" width="65" height="36" rx="2" fill="#0D2010" stroke="#00FF94" stroke-width="1.5"/>
+                <text x="287" y="97" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">ARDUINO</text>
+                <text x="287" y="110" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">PIN 9</text>
+                <!-- Wires -->
+                <polyline points="100,100 130,100 130,95 150,95" fill="none" stroke="#FFB800" stroke-width="1"/>
+                <polyline points="200,95 230,95 230,95 255,95" fill="none" stroke="#A855F7" stroke-width="1"/>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">CIRCUIT SCHEMATIC</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 3: Code snippet -->
+          <div class="proj-slide slide-bg-6">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="340" height="180" rx="4" fill="#0A0C10" stroke="#1C2334" stroke-width="1"/>
+                <rect x="20" y="20" width="340" height="24" rx="4" fill="#141A24"/>
+                <circle cx="36" cy="32" r="5" fill="#FF3B3B" opacity="0.7"/>
+                <circle cx="52" cy="32" r="5" fill="#FFB800" opacity="0.7"/>
+                <circle cx="68" cy="32" r="5" fill="#00FF94" opacity="0.7"/>
+                <text x="190" y="35" font-family="JetBrains Mono" font-size="7" fill="#5A6478" text-anchor="middle">confetti_dustbin.ino</text>
+                <text x="32" y="58" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">#include</text>
+                <text x="95" y="58" font-family="JetBrains Mono" font-size="7.5" fill="#00E5FF"> &lt;Servo.h&gt;</text>
+                <text x="32" y="74" font-family="JetBrains Mono" font-size="7.5" fill="#00FF94">Servo</text>
+                <text x="65" y="74" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF"> lidServo;</text>
+                <text x="32" y="90" font-family="JetBrains Mono" font-size="7.5" fill="#5A6478">// IR pin &amp; threshold</text>
+                <text x="32" y="106" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">int</text>
+                <text x="55" y="106" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF"> irPin = 7, dist;</text>
+                <text x="32" y="126" font-family="JetBrains Mono" font-size="7.5" fill="#00E5FF">void</text>
+                <text x="58" y="126" font-family="JetBrains Mono" font-size="7.5" fill="#FFB800"> loop</text>
+                <text x="88" y="126" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF">() {'{'}</text>
+                <text x="44" y="142" font-family="JetBrains Mono" font-size="7.5" fill="#5A6478">  dist = analogRead(irPin);</text>
+                <text x="44" y="158" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">  if</text>
+                <text x="60" y="158" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF">(dist &lt; 300)</text>
+                <text x="44" y="174" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF">    lidServo.write(90);</text>
+                <text x="32" y="190" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF">{'}'}</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button class="slide-btn prev" onclick="changeSlide('slides-1',-1)">‹</button>
+        <button class="slide-btn next" onclick="changeSlide('slides-1',1)">›</button>
+        <div class="slide-dots" id="dots-slides-1">
+          <div class="sdot active" onclick="goSlide('slides-1',0)"></div>
+          <div class="sdot" onclick="goSlide('slides-1',1)"></div>
+          <div class="sdot" onclick="goSlide('slides-1',2)"></div>
+        </div>
       </div>
-      <div class="proj-cat">MERN Stack</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-info">
+        <div class="proj-meta-row">
+          <div class="proj-num">PROJECT_01</div>
+          <div class="proj-type-badge badge-hw">Hardware</div>
+        </div>
+        <div class="proj-title">Confetti Auto Dustbin</div>
+        <div class="proj-desc">Smart automated dustbin with IR sensor detection that separates dry and wet waste. Servo-driven dual-lid mechanism opens the correct compartment based on waste classification — all controlled by an Arduino microcontroller.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Arduino</span>
+          <span class="proj-tag">Servo Motor</span>
+          <span class="proj-tag">IR Sensor</span>
+          <span class="proj-tag">Embedded C</span>
+          <span class="proj-tag">Proteus</span>
+        </div>
+      </div>
     </div>
 
-    <div class="project-item reveal" style="transition-delay:0.05s">
-      <div class="proj-num">02</div>
-      <div class="proj-info">
-        <div class="proj-name">Web Scraping & Report Bot</div>
-        <div class="proj-desc">Selenium automation generating PDF reports with SMTP scheduling</div>
+    <!-- ── PROJECT 2: RC CAR ── -->
+    <div class="proj-card reveal d1">
+      <div class="proj-slider" data-current="0">
+        <div class="proj-slides" id="slides-2">
+          <!-- Slide 1: RC Car top view -->
+          <div class="proj-slide slide-bg-3">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Car body top view -->
+                <rect x="130" y="40" width="120" height="140" rx="12" fill="#0D1A0D" stroke="#00FF94" stroke-width="2"/>
+                <!-- Wheels -->
+                <rect x="108" y="50" width="24" height="40" rx="4" fill="#111" stroke="#00FF94" stroke-width="1.5"/>
+                <rect x="248" y="50" width="24" height="40" rx="4" fill="#111" stroke="#00FF94" stroke-width="1.5"/>
+                <rect x="108" y="130" width="24" height="40" rx="4" fill="#111" stroke="#00FF94" stroke-width="1.5"/>
+                <rect x="248" y="130" width="24" height="40" rx="4" fill="#111" stroke="#00FF94" stroke-width="1.5"/>
+                <!-- Motor icons -->
+                <rect x="143" y="65" width="40" height="20" rx="2" fill="#1A300A" stroke="#00FF94" stroke-width="1"/>
+                <text x="163" y="78" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">MTR-L</text>
+                <rect x="197" y="65" width="40" height="20" rx="2" fill="#1A300A" stroke="#00FF94" stroke-width="1"/>
+                <text x="217" y="78" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">MTR-R</text>
+                <!-- Arduino -->
+                <rect x="155" y="100" width="70" height="40" rx="3" fill="#0D2010" stroke="#00FF94" stroke-width="1.5"/>
+                <text x="190" y="116" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">ARDUINO</text>
+                <text x="190" y="130" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">NANO</text>
+                <!-- RF module -->
+                <rect x="165" y="155" width="50" height="18" rx="2" fill="#1A2A10" stroke="#FFB800" stroke-width="1"/>
+                <text x="190" y="167" font-family="JetBrains Mono" font-size="6" fill="#FFB800" text-anchor="middle">RF 433MHz</text>
+                <!-- Signal waves -->
+                <path d="M215 164 Q225 158 225 164 Q235 158 235 164" fill="none" stroke="#FFB800" stroke-width="1.5"/>
+                <path d="M215 164 Q230 154 230 164 Q245 154 245 164" fill="none" stroke="#FFB800" stroke-width="1" opacity="0.4"/>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">TOP VIEW · CAR LAYOUT</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 2: Remote controller -->
+          <div class="proj-slide slide-bg-3">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Controller body -->
+                <rect x="100" y="30" width="180" height="140" rx="16" fill="#0D1A0D" stroke="#00FF94" stroke-width="2"/>
+                <!-- Joystick left -->
+                <circle cx="150" cy="100" r="22" fill="#111" stroke="#00FF94" stroke-width="1"/>
+                <circle cx="150" cy="100" r="10" fill="#1A300A" stroke="#00FF94" stroke-width="1.5"/>
+                <!-- D-pad lines -->
+                <line x1="138" y1="100" x2="162" y2="100" stroke="#00FF94" stroke-width="1" opacity="0.5"/>
+                <line x1="150" y1="88" x2="150" y2="112" stroke="#00FF94" stroke-width="1" opacity="0.5"/>
+                <!-- Joystick right (speed) -->
+                <circle cx="230" cy="100" r="22" fill="#111" stroke="#FFB800" stroke-width="1"/>
+                <circle cx="230" cy="100" r="10" fill="#1A2A0D" stroke="#FFB800" stroke-width="1.5"/>
+                <!-- Labels -->
+                <text x="150" y="136" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">STEER</text>
+                <text x="230" y="136" font-family="JetBrains Mono" font-size="6" fill="#FFB800" text-anchor="middle">SPEED</text>
+                <!-- RF chip on controller -->
+                <rect x="167" y="55" width="46" height="18" rx="2" fill="#1A2A10" stroke="#5A6478" stroke-width="1"/>
+                <text x="190" y="67" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">TX MODULE</text>
+                <!-- Signal emanate -->
+                <path d="M213 38 Q220 32 220 38 Q227 32 227 38" fill="none" stroke="#00FF94" stroke-width="1.5"/>
+                <path d="M213 38 Q223 28 223 38 Q233 28 233 38" fill="none" stroke="#00FF94" stroke-width="1" opacity="0.4"/>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">RF REMOTE CONTROLLER</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 3: Motor driver circuit -->
+          <div class="proj-slide slide-bg-6">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <text x="190" y="30" font-family="JetBrains Mono" font-size="9" fill="#00FF94" text-anchor="middle">L298N MOTOR DRIVER</text>
+                <!-- IC chip -->
+                <rect x="140" y="50" width="100" height="80" rx="3" fill="#0D2010" stroke="#00FF94" stroke-width="2"/>
+                <text x="190" y="85" font-family="JetBrains Mono" font-size="7" fill="#00FF94" text-anchor="middle">L298N</text>
+                <text x="190" y="97" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">H-BRIDGE</text>
+                <!-- Left pins -->
+                <line x1="105" y1="65" x2="140" y2="65" stroke="#FF3B3B" stroke-width="1.5"/>
+                <line x1="105" y1="80" x2="140" y2="80" stroke="#4488FF" stroke-width="1.5"/>
+                <line x1="105" y1="95" x2="140" y2="95" stroke="#FFB800" stroke-width="1.5"/>
+                <line x1="105" y1="110" x2="140" y2="110" stroke="#A855F7" stroke-width="1.5"/>
+                <text x="100" y="68" font-family="JetBrains Mono" font-size="6" fill="#FF3B3B" text-anchor="end">VCC</text>
+                <text x="100" y="83" font-family="JetBrains Mono" font-size="6" fill="#4488FF" text-anchor="end">GND</text>
+                <text x="100" y="98" font-family="JetBrains Mono" font-size="6" fill="#FFB800" text-anchor="end">IN1</text>
+                <text x="100" y="113" font-family="JetBrains Mono" font-size="6" fill="#A855F7" text-anchor="end">IN2</text>
+                <!-- Right pins → motors -->
+                <line x1="240" y1="70" x2="300" y2="70" stroke="#00FF94" stroke-width="1.5"/>
+                <line x1="240" y1="90" x2="300" y2="90" stroke="#00FF94" stroke-width="1.5"/>
+                <rect x="300" y="55" width="40" height="25" rx="2" fill="#0D2010" stroke="#00FF94" stroke-width="1"/>
+                <text x="320" y="71" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">M1</text>
+                <rect x="300" y="80" width="40" height="25" rx="2" fill="#0D2010" stroke="#00FF94" stroke-width="1"/>
+                <text x="320" y="96" font-family="JetBrains Mono" font-size="6" fill="#00FF94" text-anchor="middle">M2</text>
+                <!-- PWM annotation -->
+                <text x="190" y="160" font-family="JetBrains Mono" font-size="7" fill="#00E5FF" text-anchor="middle">PWM Speed Control via Arduino</text>
+                <path d="M100 175 Q112 165 124 175 Q136 165 148 175 Q160 165 172 175 Q184 165 196 175" fill="none" stroke="#00E5FF" stroke-width="1.5"/>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">H-BRIDGE CIRCUIT</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button class="slide-btn prev" onclick="changeSlide('slides-2',-1)">‹</button>
+        <button class="slide-btn next" onclick="changeSlide('slides-2',1)">›</button>
+        <div class="slide-dots" id="dots-slides-2">
+          <div class="sdot active" onclick="goSlide('slides-2',0)"></div>
+          <div class="sdot" onclick="goSlide('slides-2',1)"></div>
+          <div class="sdot" onclick="goSlide('slides-2',2)"></div>
+        </div>
       </div>
-      <div class="proj-cat">Python</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-info">
+        <div class="proj-meta-row">
+          <div class="proj-num">PROJECT_02</div>
+          <div class="proj-type-badge badge-hw">Hardware</div>
+        </div>
+        <div class="proj-title">RC Car — Custom Build</div>
+        <div class="proj-desc">Fully custom-built radio-controlled car with L298N H-bridge motor driver, dual DC motors, and RF 433MHz wireless controller. Features PWM speed control and proportional steering via a custom joystick remote.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Arduino</span>
+          <span class="proj-tag">L298N Driver</span>
+          <span class="proj-tag">RF 433MHz</span>
+          <span class="proj-tag">PWM Control</span>
+          <span class="proj-tag">PCB Layout</span>
+        </div>
+      </div>
     </div>
 
-    <div class="project-item reveal" style="transition-delay:0.1s">
-      <div class="proj-num">03</div>
-      <div class="proj-info">
-        <div class="proj-name">Audio Signal Denoising</div>
-        <div class="proj-desc">Real-time adaptive filtering using FFT-based noise estimation in MATLAB & Simulink</div>
+    <!-- ── PROJECT 3: FIRE ALARM ── -->
+    <div class="proj-card reveal">
+      <div class="proj-slider" data-current="0">
+        <div class="proj-slides" id="slides-3">
+          <!-- Slide 1: System block diagram -->
+          <div class="proj-slide slide-bg-4">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Title -->
+                <text x="190" y="25" font-family="JetBrains Mono" font-size="9" fill="#FF3B3B" text-anchor="middle">FIRE ALARM SYSTEM</text>
+                <!-- Smoke/temp sensors -->
+                <rect x="30" y="50" width="65" height="30" rx="3" fill="#200808" stroke="#FF3B3B" stroke-width="1.5"/>
+                <text x="62" y="62" font-family="JetBrains Mono" font-size="6" fill="#FF3B3B" text-anchor="middle">MQ-2</text>
+                <text x="62" y="74" font-family="JetBrains Mono" font-size="6" fill="#FF3B3B" text-anchor="middle">SMOKE</text>
+                <rect x="30" y="100" width="65" height="30" rx="3" fill="#200808" stroke="#FFB800" stroke-width="1.5"/>
+                <text x="62" y="112" font-family="JetBrains Mono" font-size="6" fill="#FFB800" text-anchor="middle">DHT11</text>
+                <text x="62" y="124" font-family="JetBrains Mono" font-size="6" fill="#FFB800" text-anchor="middle">TEMP</text>
+                <!-- Arrows to Arduino -->
+                <line x1="95" y1="65" x2="150" y2="100" stroke="#FF3B3B" stroke-width="1.5" marker-end="url(#arr2)"/>
+                <line x1="95" y1="115" x2="150" y2="110" stroke="#FFB800" stroke-width="1.5" marker-end="url(#arr2)"/>
+                <defs>
+                  <marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L6,3 z" fill="#FF3B3B"/>
+                  </marker>
+                </defs>
+                <!-- Arduino -->
+                <rect x="150" y="75" width="80" height="55" rx="3" fill="#0D0A1A" stroke="#00E5FF" stroke-width="1.5"/>
+                <text x="190" y="100" font-family="JetBrains Mono" font-size="7" fill="#00E5FF" text-anchor="middle">ARDUINO</text>
+                <text x="190" y="114" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">UNO</text>
+                <!-- Alarm output -->
+                <rect x="280" y="50" width="60" height="30" rx="3" fill="#200808" stroke="#FF3B3B" stroke-width="1.5"/>
+                <text x="310" y="68" font-family="JetBrains Mono" font-size="6" fill="#FF3B3B" text-anchor="middle">BUZZER</text>
+                <!-- LED -->
+                <rect x="280" y="95" width="60" height="30" rx="3" fill="#200808" stroke="#FF3B3B" stroke-width="1.5"/>
+                <text x="310" y="113" font-family="JetBrains Mono" font-size="6" fill="#FF3B3B" text-anchor="middle">LED RED</text>
+                <!-- SMS -->
+                <rect x="280" y="140" width="60" height="30" rx="3" fill="#200808" stroke="#FFB800" stroke-width="1.5"/>
+                <text x="310" y="155" font-family="JetBrains Mono" font-size="6" fill="#FFB800" text-anchor="middle">GSM</text>
+                <text x="310" y="165" font-family="JetBrains Mono" font-size="6" fill="#FFB800" text-anchor="middle">ALERT</text>
+                <!-- Connections -->
+                <line x1="230" y1="90" x2="280" y2="65" stroke="#FF3B3B" stroke-width="1" opacity="0.7"/>
+                <line x1="230" y1="100" x2="280" y2="110" stroke="#FF3B3B" stroke-width="1" opacity="0.7"/>
+                <line x1="230" y1="115" x2="280" y2="155" stroke="#FFB800" stroke-width="1" opacity="0.7"/>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">SYSTEM BLOCK DIAGRAM</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 2: Alarm state display -->
+          <div class="proj-slide slide-bg-4">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- LCD display -->
+                <rect x="80" y="30" width="220" height="80" rx="4" fill="#001a00" stroke="#00FF94" stroke-width="2"/>
+                <rect x="90" y="40" width="200" height="60" rx="2" fill="#003300"/>
+                <!-- LCD text line 1 - ALERT state -->
+                <text x="190" y="68" font-family="JetBrains Mono" font-size="11" fill="#FF3B3B" text-anchor="middle">⚠ FIRE DETECTED</text>
+                <text x="190" y="86" font-family="JetBrains Mono" font-size="8" fill="#FFB800" text-anchor="middle">TEMP: 87°C  SMOKE: HIGH</text>
+                <!-- Status bar below LCD -->
+                <rect x="80" y="120" width="220" height="40" rx="3" fill="#200808" stroke="#FF3B3B" stroke-width="1"/>
+                <!-- Status indicators -->
+                <circle cx="120" cy="140" r="8" fill="#FF3B3B">
+                  <animate attributeName="opacity" values="1;0.2;1" dur="0.8s" repeatCount="indefinite"/>
+                </circle>
+                <text x="135" y="143" font-family="JetBrains Mono" font-size="7" fill="#FF3B3B">ALARM ACTIVE</text>
+                <circle cx="260" cy="140" r="8" fill="#FFB800">
+                  <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite"/>
+                </circle>
+                <text x="230" y="143" font-family="JetBrains Mono" font-size="7" fill="#FFB800" text-anchor="end">SMS SENT</text>
+                <!-- Buzzer wave -->
+                <text x="190" y="185" font-family="JetBrains Mono" font-size="7" fill="#5A6478" text-anchor="middle">BUZZER OUTPUT WAVEFORM</text>
+                <path d="M80 200 L100 195 L100 205 L120 195 L120 205 L140 195 L140 205 L160 195 L160 205 L180 195 L180 205 L200 195 L200 205" fill="none" stroke="#FF3B3B" stroke-width="1.5"/>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">ALERT STATE DISPLAY</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 3: Sensor calibration code -->
+          <div class="proj-slide slide-bg-6">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="340" height="180" rx="4" fill="#0A0C10" stroke="#1C2334" stroke-width="1"/>
+                <rect x="20" y="20" width="340" height="24" rx="4" fill="#141A24"/>
+                <circle cx="36" cy="32" r="5" fill="#FF3B3B" opacity="0.7"/>
+                <circle cx="52" cy="32" r="5" fill="#FFB800" opacity="0.7"/>
+                <circle cx="68" cy="32" r="5" fill="#00FF94" opacity="0.7"/>
+                <text x="190" y="35" font-family="JetBrains Mono" font-size="7" fill="#5A6478" text-anchor="middle">fire_alarm.ino</text>
+                <text x="32" y="58" font-family="JetBrains Mono" font-size="7.5" fill="#5A6478">// Thresholds</text>
+                <text x="32" y="74" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">#define</text>
+                <text x="78" y="74" font-family="JetBrains Mono" font-size="7.5" fill="#FFB800"> SMOKE_THR 300</text>
+                <text x="32" y="90" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">#define</text>
+                <text x="78" y="90" font-family="JetBrains Mono" font-size="7.5" fill="#FFB800"> TEMP_THR  75</text>
+                <text x="32" y="110" font-family="JetBrains Mono" font-size="7.5" fill="#00E5FF">void</text>
+                <text x="58" y="110" font-family="JetBrains Mono" font-size="7.5" fill="#FFB800"> checkSensors</text>
+                <text x="145" y="110" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF">() {'{'}</text>
+                <text x="44" y="126" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">  int</text>
+                <text x="72" y="126" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF"> smoke = analogRead(A0);</text>
+                <text x="44" y="142" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">  float</text>
+                <text x="78" y="142" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF"> temp = dht.readTemp();</text>
+                <text x="44" y="158" font-family="JetBrains Mono" font-size="7.5" fill="#A855F7">  if</text>
+                <text x="60" y="158" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF">(smoke &gt; SMOKE_THR)</text>
+                <text x="44" y="174" font-family="JetBrains Mono" font-size="7.5" fill="#FF3B3B">    triggerAlarm();</text>
+                <text x="32" y="190" font-family="JetBrains Mono" font-size="7.5" fill="#EDF2FF">{'}'}</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button class="slide-btn prev" onclick="changeSlide('slides-3',-1)">‹</button>
+        <button class="slide-btn next" onclick="changeSlide('slides-3',1)">›</button>
+        <div class="slide-dots" id="dots-slides-3">
+          <div class="sdot active" onclick="goSlide('slides-3',0)"></div>
+          <div class="sdot" onclick="goSlide('slides-3',1)"></div>
+          <div class="sdot" onclick="goSlide('slides-3',2)"></div>
+        </div>
       </div>
-      <div class="proj-cat">MATLAB / DSP</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-info">
+        <div class="proj-meta-row">
+          <div class="proj-num">PROJECT_03</div>
+          <div class="proj-type-badge badge-alarm">Safety</div>
+        </div>
+        <div class="proj-title">Fire Alarm System</div>
+        <div class="proj-desc">Embedded fire detection system using MQ-2 smoke sensor and DHT11 temperature sensor. Triggers buzzer, flashes LED indicators, and optionally sends GSM SMS alerts when thresholds are exceeded. LCD displays real-time readings.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Arduino</span>
+          <span class="proj-tag">MQ-2 Sensor</span>
+          <span class="proj-tag">DHT11</span>
+          <span class="proj-tag">LCD Display</span>
+          <span class="proj-tag">GSM Module</span>
+        </div>
+      </div>
     </div>
 
-    <div class="project-item reveal" style="transition-delay:0.15s">
-      <div class="proj-num">04</div>
-      <div class="proj-info">
-        <div class="proj-name">Smart Home IoT System</div>
-        <div class="proj-desc">Arduino + MQTT + React web dashboard for real-time appliance control</div>
+    <!-- ── PROJECT 4: E-COMMERCE (MERN) ── -->
+    <div class="proj-card reveal d1">
+      <div class="proj-slider" data-current="0">
+        <div class="proj-slides" id="slides-4">
+          <!-- Slide 1: UI mockup -->
+          <div class="proj-slide slide-bg-1">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Browser chrome -->
+                <rect x="20" y="20" width="340" height="185" rx="6" fill="#0A0C10" stroke="#1C2334" stroke-width="1"/>
+                <rect x="20" y="20" width="340" height="28" rx="6" fill="#141A24"/>
+                <circle cx="36" cy="34" r="5" fill="#FF3B3B" opacity="0.6"/>
+                <circle cx="52" cy="34" r="5" fill="#FFB800" opacity="0.6"/>
+                <circle cx="68" cy="34" r="5" fill="#00FF94" opacity="0.6"/>
+                <rect x="90" y="26" width="200" height="16" rx="8" fill="#0F1319"/>
+                <text x="190" y="37" font-family="JetBrains Mono" font-size="6.5" fill="#5A6478" text-anchor="middle">localhost:3000 · ShopMERN</text>
+                <!-- Navbar -->
+                <rect x="20" y="48" width="340" height="26" fill="#0F1319"/>
+                <text x="40" y="64" font-family="JetBrains Mono" font-size="8" fill="#00E5FF">ShopMERN</text>
+                <text x="200" y="64" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">Home  Products  Cart(3)  Login</text>
+                <!-- Product grid -->
+                <rect x="30" y="82" width="90" height="80" rx="3" fill="#141A24" stroke="#1C2334" stroke-width="1"/>
+                <rect x="35" y="87" width="80" height="45" fill="#1C2334" rx="2"/>
+                <text x="75" y="116" font-family="JetBrains Mono" font-size="16" text-anchor="middle">📱</text>
+                <text x="75" y="150" font-family="JetBrains Mono" font-size="6" fill="#EDF2FF" text-anchor="middle">Phone</text>
+                <text x="75" y="160" font-family="JetBrains Mono" font-size="6" fill="#00E5FF" text-anchor="middle">$299</text>
+
+                <rect x="135" y="82" width="90" height="80" rx="3" fill="#141A24" stroke="#00E5FF" stroke-width="1"/>
+                <rect x="140" y="87" width="80" height="45" fill="#1C2334" rx="2"/>
+                <text x="180" y="116" font-family="JetBrains Mono" font-size="16" text-anchor="middle">💻</text>
+                <text x="180" y="150" font-family="JetBrains Mono" font-size="6" fill="#EDF2FF" text-anchor="middle">Laptop</text>
+                <text x="180" y="160" font-family="JetBrains Mono" font-size="6" fill="#00E5FF" text-anchor="middle">$899</text>
+
+                <rect x="240" y="82" width="90" height="80" rx="3" fill="#141A24" stroke="#1C2334" stroke-width="1"/>
+                <rect x="245" y="87" width="80" height="45" fill="#1C2334" rx="2"/>
+                <text x="285" y="116" font-family="JetBrains Mono" font-size="16" text-anchor="middle">⌚</text>
+                <text x="285" y="150" font-family="JetBrains Mono" font-size="6" fill="#EDF2FF" text-anchor="middle">Watch</text>
+                <text x="285" y="160" font-family="JetBrains Mono" font-size="6" fill="#00E5FF" text-anchor="middle">$199</text>
+
+                <!-- Cart badge -->
+                <rect x="30" y="175" width="130" height="22" rx="3" fill="#00E5FF"/>
+                <text x="95" y="189" font-family="JetBrains Mono" font-size="7" fill="#0B0E14" text-anchor="middle">View Cart (3 items)</text>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">PRODUCT LISTING PAGE</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 2: Backend API -->
+          <div class="proj-slide slide-bg-6">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <text x="190" y="25" font-family="JetBrains Mono" font-size="9" fill="#00E5FF" text-anchor="middle">REST API ENDPOINTS</text>
+                <!-- API route boxes -->
+                <g font-family="JetBrains Mono" font-size="7">
+                  <rect x="30" y="38" width="42" height="16" rx="2" fill="#003322"/>
+                  <text x="51" y="49" fill="#00FF94" text-anchor="middle">GET</text>
+                  <text x="80" y="49" fill="#EDF2FF">/api/products</text>
+
+                  <rect x="30" y="60" width="42" height="16" rx="2" fill="#002244"/>
+                  <text x="51" y="71" fill="#4488FF" text-anchor="middle">POST</text>
+                  <text x="80" y="71" fill="#EDF2FF">/api/products/create</text>
+
+                  <rect x="30" y="82" width="42" height="16" rx="2" fill="#003322"/>
+                  <text x="51" y="93" fill="#00FF94" text-anchor="middle">GET</text>
+                  <text x="80" y="93" fill="#EDF2FF">/api/users/profile</text>
+
+                  <rect x="30" y="104" width="42" height="16" rx="2" fill="#002244"/>
+                  <text x="51" y="115" fill="#4488FF" text-anchor="middle">POST</text>
+                  <text x="80" y="115" fill="#EDF2FF">/api/auth/login · JWT</text>
+
+                  <rect x="30" y="126" width="42" height="16" rx="2" fill="#220022"/>
+                  <text x="51" y="137" fill="#A855F7" text-anchor="middle">PUT</text>
+                  <text x="80" y="137" fill="#EDF2FF">/api/orders/:id</text>
+
+                  <rect x="30" y="148" width="42" height="16" rx="2" fill="#220000"/>
+                  <text x="51" y="159" fill="#FF3B3B" text-anchor="middle">DEL</text>
+                  <text x="80" y="159" fill="#EDF2FF">/api/cart/item/:id</text>
+                </g>
+                <!-- Stack badges -->
+                <rect x="240" y="38" width="110" height="140" rx="4" fill="#141A24" stroke="#1C2334" stroke-width="1"/>
+                <text x="295" y="56" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">TECH STACK</text>
+                <text x="295" y="74" font-family="JetBrains Mono" font-size="7" fill="#00FF94" text-anchor="middle">● MongoDB</text>
+                <text x="295" y="90" font-family="JetBrains Mono" font-size="7" fill="#00E5FF" text-anchor="middle">● Express.js</text>
+                <text x="295" y="106" font-family="JetBrains Mono" font-size="7" fill="#4488FF" text-anchor="middle">● React.js</text>
+                <text x="295" y="122" font-family="JetBrains Mono" font-size="7" fill="#00FF94" text-anchor="middle">● Node.js</text>
+                <text x="295" y="138" font-family="JetBrains Mono" font-size="7" fill="#A855F7" text-anchor="middle">● Redux</text>
+                <text x="295" y="154" font-family="JetBrains Mono" font-size="7" fill="#FFB800" text-anchor="middle">● Stripe API</text>
+                <text x="295" y="170" font-family="JetBrains Mono" font-size="7" fill="#FF3B3B" text-anchor="middle">● JWT Auth</text>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">BACKEND API STRUCTURE</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 3: Dashboard -->
+          <div class="proj-slide slide-bg-1">
+            <div class="slide-svg-wrap">
+              <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="340" height="185" rx="4" fill="#0A0C10" stroke="#1C2334" stroke-width="1"/>
+                <!-- Sidebar -->
+                <rect x="20" y="20" width="80" height="185" fill="#0F1319"/>
+                <text x="60" y="45" font-family="JetBrains Mono" font-size="7" fill="#00E5FF" text-anchor="middle">ADMIN</text>
+                <text x="60" y="70" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">Dashboard</text>
+                <text x="60" y="88" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">Orders</text>
+                <text x="60" y="106" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">Products</text>
+                <text x="60" y="124" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">Users</text>
+                <!-- KPI cards -->
+                <rect x="108" y="30" width="70" height="40" rx="3" fill="#141A24" stroke="#1C2334"/>
+                <text x="143" y="48" font-family="JetBrains Mono" font-size="11" fill="#00E5FF" text-anchor="middle">142</text>
+                <text x="143" y="60" font-family="JetBrains Mono" font-size="5.5" fill="#5A6478" text-anchor="middle">ORDERS</text>
+
+                <rect x="188" y="30" width="70" height="40" rx="3" fill="#141A24" stroke="#1C2334"/>
+                <text x="223" y="48" font-family="JetBrains Mono" font-size="9" fill="#00FF94" text-anchor="middle">$8,420</text>
+                <text x="223" y="60" font-family="JetBrains Mono" font-size="5.5" fill="#5A6478" text-anchor="middle">REVENUE</text>
+
+                <rect x="268" y="30" width="70" height="40" rx="3" fill="#141A24" stroke="#1C2334"/>
+                <text x="303" y="48" font-family="JetBrains Mono" font-size="11" fill="#FFB800" text-anchor="middle">89</text>
+                <text x="303" y="60" font-family="JetBrains Mono" font-size="5.5" fill="#5A6478" text-anchor="middle">USERS</text>
+
+                <!-- Chart bars -->
+                <text x="220" y="90" font-family="JetBrains Mono" font-size="6" fill="#5A6478" text-anchor="middle">MONTHLY REVENUE</text>
+                <rect x="115" y="130" width="18" height="50" fill="#00E5FF" opacity="0.6" rx="2"/>
+                <rect x="140" y="115" width="18" height="65" fill="#00E5FF" opacity="0.7" rx="2"/>
+                <rect x="165" y="105" width="18" height="75" fill="#00E5FF" opacity="0.8" rx="2"/>
+                <rect x="190" y="120" width="18" height="60" fill="#00E5FF" opacity="0.7" rx="2"/>
+                <rect x="215" y="98" width="18" height="82" fill="#00E5FF" rx="2"/>
+                <rect x="240" y="90" width="18" height="90" fill="#00FF94" rx="2"/>
+                <rect x="265" y="110" width="18" height="70" fill="#00E5FF" opacity="0.7" rx="2"/>
+                <line x1="108" y1="182" x2="340" y2="182" stroke="#1C2334" stroke-width="1"/>
+                <text x="190" y="210" font-family="JetBrains Mono" font-size="8" fill="#6B7894" text-anchor="middle">ADMIN DASHBOARD</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button class="slide-btn prev" onclick="changeSlide('slides-4',-1)">‹</button>
+        <button class="slide-btn next" onclick="changeSlide('slides-4',1)">›</button>
+        <div class="slide-dots" id="dots-slides-4">
+          <div class="sdot active" onclick="goSlide('slides-4',0)"></div>
+          <div class="sdot" onclick="goSlide('slides-4',1)"></div>
+          <div class="sdot" onclick="goSlide('slides-4',2)"></div>
+        </div>
       </div>
-      <div class="proj-cat">Embedded / IoT</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-info">
+        <div class="proj-meta-row">
+          <div class="proj-num">PROJECT_04</div>
+          <div class="proj-type-badge badge-sw">Full-Stack</div>
+        </div>
+        <div class="proj-title">E-Commerce Platform</div>
+        <div class="proj-desc">Complete MERN stack e-commerce application with product listing, shopping cart, Stripe payment integration, JWT authentication, and a full admin dashboard with revenue analytics and order management.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">React.js</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">MongoDB</span>
+          <span class="proj-tag">Stripe</span>
+          <span class="proj-tag">JWT Auth</span>
+          <span class="proj-tag">Redux</span>
+        </div>
+      </div>
     </div>
 
-    <div class="project-item reveal" style="transition-delay:0.2s">
-      <div class="proj-num">05</div>
-      <div class="proj-info">
-        <div class="proj-name">Task Management REST API</div>
-        <div class="proj-desc">FastAPI + PostgreSQL + Docker with role-based auth and Swagger docs</div>
-      </div>
-      <div class="proj-cat">Python / API</div>
-      <div class="proj-arrow">↗</div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.25s">
-      <div class="proj-num">06</div>
-      <div class="proj-info">
-        <div class="proj-name">Medical Image Enhancement</div>
-        <div class="proj-desc">MATLAB pipeline for MRI scan enhancement using histogram equalization & edge detection</div>
-      </div>
-      <div class="proj-cat">MATLAB / Imaging</div>
-      <div class="proj-arrow">↗</div>
-    </div>
-  </div>
+  </div><!-- /projects-grid -->
 </section>
 
-<!-- ─── SERVICES ─── -->
-<section id="services">
-  <div class="services-header reveal">
-    <div class="section-tag">Pricing Packages</div>
-    <h2 class="services-title">Transparent pricing,<br><em>exceptional results</em></h2>
-    <p class="services-sub">Every package includes full source code, documentation, and post-delivery support. Designed for Upwork & Fiverr clients.</p>
-  </div>
-
-  <div class="pricing-grid">
-    <!-- BASIC -->
-    <div class="price-card reveal">
-      <div class="price-tier">// Basic Plan</div>
-      <div class="price-name">Starter</div>
-      <div class="price-tagline">Simple, focused deliverables</div>
-      <div class="price-number">
-        <span class="price-pkr">PKR </span>
-        <span class="price-amount">22,499</span>
-      </div>
-      <div class="price-note">per project · one-time payment</div>
-      <div class="price-divider"></div>
-      <ul class="price-features">
-        <li><span class="check">✓</span> Single-page web app or landing page</li>
-        <li><span class="check">✓</span> Python script or automation bot</li>
-        <li><span class="check">✓</span> Basic MATLAB signal processing task</li>
-        <li><span class="check">✓</span> Source code + documentation</li>
-        <li><span class="check">✓</span> 1 round of revisions</li>
-        <li><span class="check">✓</span> 3-day delivery target</li>
-        <li class="dim"><span class="check">✗</span> Multi-platform deployment</li>
-        <li class="dim"><span class="check">✗</span> Database integration</li>
-      </ul>
-      <a href="#contact" class="btn-price outline">Get Started →</a>
-    </div>
-
-    <!-- STANDARD (featured) -->
-    <div class="price-card featured reveal" style="transition-delay:0.1s">
-      <span class="featured-tag">★ Most Popular</span>
-      <div class="price-tier">// Standard Plan</div>
-      <div class="price-name">Professional</div>
-      <div class="price-tagline">Full-stack apps & embedded projects</div>
-      <div class="price-number">
-        <span class="price-pkr">PKR </span>
-        <span class="price-amount">45,000</span>
-      </div>
-      <div class="price-note">per project · one-time payment</div>
-      <div class="price-divider"></div>
-      <ul class="price-features">
-        <li><span class="check">✓</span> Full MERN stack web application</li>
-        <li><span class="check">✓</span> REST API with auth + database</li>
-        <li><span class="check">✓</span> Embedded system + firmware + PCB</li>
-        <li><span class="check">✓</span> Advanced MATLAB simulation + report</li>
-        <li><span class="check">✓</span> 3 rounds of revisions</li>
-        <li><span class="check">✓</span> Deployment assistance</li>
-        <li><span class="check">✓</span> 7-day delivery target</li>
-        <li><span class="check">✓</span> Priority support & communication</li>
-      </ul>
-      <a href="#contact" class="btn-price dark">Hire Me Now →</a>
-    </div>
-
-    <!-- PREMIUM -->
-    <div class="price-card reveal" style="transition-delay:0.2s">
-      <div class="price-tier">// Premium Plan</div>
-      <div class="price-name">Enterprise</div>
-      <div class="price-tagline">Complex multi-system solutions</div>
-      <div class="price-number">
-        <span class="price-pkr">PKR </span>
-        <span class="price-amount">80K+</span>
-      </div>
-      <div class="price-note">custom quote · scope-based</div>
-      <div class="price-divider"></div>
-      <ul class="price-features">
-        <li><span class="check">✓</span> Enterprise-grade web platform</li>
-        <li><span class="check">✓</span> IoT: hardware + software + cloud</li>
-        <li><span class="check">✓</span> ML/DSP integrated pipeline</li>
-        <li><span class="check">✓</span> Mobile-responsive + PWA</li>
-        <li><span class="check">✓</span> Unlimited revisions</li>
-        <li><span class="check">✓</span> Full cloud deployment (AWS/Firebase)</li>
-        <li><span class="check">✓</span> Custom timeline agreed upfront</li>
-        <li><span class="check">✓</span> 90-day post-delivery support</li>
-      </ul>
-      <a href="#contact" class="btn-price outline">Request Quote →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── CONTACT ─── -->
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
 <section id="contact">
-  <div class="contact-wrap">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-id">04 · Contact</div>
+      <div class="section-title">LET'S <span class="accent">TALK</span></div>
+    </div>
+    <div class="section-note">Free discovery call for all new clients. Response within 24 hours.</div>
+  </div>
+  <div class="contact-layout">
     <div class="contact-left reveal">
-      <div class="section-tag">Get In Touch</div>
-      <h2 class="contact-title">Let's build<br>something <em>great</em></h2>
-      <p class="contact-body">Whether you have a full brief or just an idea, I respond within 24 hours and offer free discovery calls for new clients.</p>
-
-      <div class="contact-links">
-        <a href="mailto:shahzaib.khan.dev@gmail.com" class="c-link">
-          <div class="c-link-icon">✉️</div>
-          shahzaibbb987@gmail.com
+      <p class="contact-intro">
+        Whether you have a full project brief or just an idea, I'd love to help you build it. I work directly with clients — no middlemen, <strong>just clean engineering and honest communication.</strong>
+      </p>
+      <div class="link-stack">
+        <a href="mailto:shahzaibbb987@gmail.com" class="c-link">
+          <div class="c-link-sq">✉</div>
+          <div class="c-link-meta">
+            <div class="c-link-type">Email</div>
+            <div class="c-link-label">shahzaibbb987@gmail.com</div>
+          </div>
         </a>
-      
-        <a href="#" class="c-link">
-          <div class="c-link-icon">💻</div>
-          GitHub — https://github.com/shahzaibak7
+        <a href="https://github.com/shahzaibak7" target="_blank" class="c-link">
+          <div class="c-link-sq" style="font-family:var(--ff-mono);font-size:0.7rem;color:var(--grey2);">GH</div>
+          <div class="c-link-meta">
+            <div class="c-link-type">GitHub</div>
+            <div class="c-link-label">github.com/shahzaibak7</div>
+          </div>
         </a>
-        <a href="#" class="c-link">
-          <div class="c-link-icon">🔗</div>
-          LinkedIn — https://www.linkedin.com/in/shahzaib-k-5a2288323/
+        <a href="https://www.linkedin.com/in/shahzaib-k-5a2288323/" target="_blank" class="c-link">
+          <div class="c-link-sq" style="font-family:var(--ff-mono);font-size:0.7rem;color:var(--grey2);">LN</div>
+          <div class="c-link-meta">
+            <div class="c-link-type">LinkedIn</div>
+            <div class="c-link-label">linkedin.com/in/shahzaib-k-5a2288323</div>
+          </div>
+        </a>
+        <a href="https://www.upwork.com" target="_blank" class="c-link">
+          <div class="c-link-sq" style="font-family:var(--ff-mono);font-size:0.7rem;color:var(--grey2);">UP</div>
+          <div class="c-link-meta">
+            <div class="c-link-type">Upwork</div>
+            <div class="c-link-label">SK Dev Studio · Shahzaib Khan</div>
+          </div>
         </a>
       </div>
     </div>
-
-    <div class="contact-form-wrap reveal" style="transition-delay:0.15s">
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">First Name</label>
-          <input class="form-input" type="text" placeholder="John">
+    <div class="contact-right reveal d1">
+      <div class="form-wrap">
+        <div class="f-row f-group">
+          <div>
+            <label class="f-label">First Name</label>
+            <input class="f-input" type="text" placeholder="John">
+          </div>
+          <div>
+            <label class="f-label">Last Name</label>
+            <input class="f-input" type="text" placeholder="Doe">
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Last Name</label>
-          <input class="form-input" type="text" placeholder="Doe">
+        <div class="f-group">
+          <label class="f-label">Email Address</label>
+          <input class="f-input" type="email" placeholder="john@company.com">
         </div>
+        <div class="f-group">
+          <label class="f-label">Project Type</label>
+          <select class="f-select">
+            <option value="">Select domain...</option>
+            <option>MERN Stack Web App</option>
+            <option>Python Automation / API</option>
+            <option>MATLAB Signal Processing</option>
+            <option>Embedded Systems / Hardware</option>
+            <option>Full-Stack + Embedded (IoT)</option>
+            <option>Other / Custom</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Project Details</label>
+          <textarea class="f-textarea" placeholder="Describe your project, timeline, and requirements..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="doSubmit(this)">
+          SEND MESSAGE
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="5 5 19 5 19 19"/></svg>
+        </button>
       </div>
-      <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input class="form-input" type="email" placeholder="john@company.com">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Project Type</label>
-        <select class="form-select">
-          <option value="">Select a category...</option>
-          <option>MERN Stack Web App</option>
-          <option>Python Automation / API</option>
-          <option>MATLAB Signal Processing</option>
-          <option>Embedded Systems / Hardware</option>
-          <option>Full-Stack + Embedded (IoT)</option>
-          <option>Other / Custom</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Budget</label>
-        <select class="form-select">
-          <option value="">Select a package...</option>
-          <option>Starter — PKR 22,499</option>
-          <option>Professional — PKR 45,000</option>
-          <option>Enterprise — PKR 80,000+</option>
-          <option>Discuss after scope review</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Project Details</label>
-        <textarea class="form-textarea" placeholder="Describe your project, timeline, and any specific requirements..."></textarea>
-      </div>
-      <button class="form-submit" onclick="submitForm(this)">
-        Send Message ↗
-      </button>
     </div>
   </div>
 </section>
 
-<!-- ─── FOOTER ─── -->
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer>
-  <div class="footer-brand">SK Dev <span>Studio</span></div>
-  <div class="footer-right">© 2025 Shahzaib Khan · Computer Engineer · Pakistan</div>
+  <div class="footer-brand">SK DEV <span>STUDIO</span></div>
+  <div class="footer-copy">© 2025 Shahzaib Khan · Computer Engineer · Karachi, Pakistan</div>
 </footer>
 
 <script>
-// ── CURSOR ──
-const cur = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
-
+// ── CURSOR
+const dot = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx=0, my=0, rx=0, ry=0;
 document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cur.style.left = mx+'px'; cur.style.top = my+'px';
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function tick(){
+  rx+=(mx-rx)*.1; ry+=(my-ry)*.1;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.proj-card,.skill-block,.sdot').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.style.width='16px';dot.style.height='16px';ring.style.width='52px';ring.style.height='52px';ring.style.opacity='0.7';});
+  el.addEventListener('mouseleave',()=>{dot.style.width='6px';dot.style.height='6px';ring.style.width='28px';ring.style.height='28px';ring.style.opacity='0.4';});
 });
 
-function animRing(){
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  ring.style.left = rx+'px'; ring.style.top = ry+'px';
-  requestAnimationFrame(animRing);
+// ── SLIDERS
+function getSlider(id){
+  const el = document.getElementById(id);
+  const total = el.children.length;
+  let cur = parseInt(el.closest('.proj-slider').getAttribute('data-current')) || 0;
+  return {el, total, cur};
 }
-animRing();
-
-document.querySelectorAll('a,button,.project-item,.skill-tile,.price-card').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cur.style.width = '20px';
-    cur.style.height = '20px';
-    ring.style.width = '60px';
-    ring.style.height = '60px';
-    ring.style.opacity = '0.8';
-  });
-  el.addEventListener('mouseleave', () => {
-    cur.style.width = '10px';
-    cur.style.height = '10px';
-    ring.style.width = '36px';
-    ring.style.height = '36px';
-    ring.style.opacity = '0.5';
-  });
-});
-
-// ── HERO BG CODE RAIN ──
-const heroBg = document.getElementById('heroBg');
-const codeChars = ['0','1','{','}','<','>','/',';','=','(',')','&','|','*','#','//','let','fn','->','::'];
-for(let i=0; i<400; i++){
-  const s = document.createElement('span');
-  s.textContent = codeChars[Math.floor(Math.random()*codeChars.length)];
-  s.style.opacity = Math.random() * 0.8 + 0.1;
-  heroBg.appendChild(s);
+function setSlide(id, idx){
+  const slider = document.getElementById(id).closest('.proj-slider');
+  const el = document.getElementById(id);
+  const total = el.children.length;
+  idx = ((idx % total) + total) % total;
+  el.style.transform = `translateX(-${idx*100}%)`;
+  slider.setAttribute('data-current', idx);
+  // dots
+  const dotsWrap = document.getElementById('dots-'+id);
+  if(dotsWrap) dotsWrap.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('active',i===idx));
 }
+function changeSlide(id, dir){
+  const slider = document.getElementById(id).closest('.proj-slider');
+  const cur = parseInt(slider.getAttribute('data-current')) || 0;
+  const total = document.getElementById(id).children.length;
+  setSlide(id, cur+dir);
+}
+function goSlide(id, idx){ setSlide(id, idx); }
 
-// ── SCROLL REVEAL ──
-const reveals = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
-}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-reveals.forEach(r => obs.observe(r));
+// ── REVEAL
+const obs = new IntersectionObserver(en=>{
+  en.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
+},{threshold:0.07, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
 
-// ── FORM SUBMIT ──
-function submitForm(btn){
-  const orig = btn.innerHTML;
-  btn.innerHTML = '✓ Message Sent!';
-  btn.style.background = '#00d97e';
-  btn.style.boxShadow = '0 8px 40px rgba(0,217,126,0.35)';
+// ── FORM
+function doSubmit(btn){
+  const t = btn.innerHTML;
+  btn.innerHTML = '✓ TRANSMITTED';
+  btn.style.background = 'var(--green)';
   btn.disabled = true;
-  setTimeout(()=>{
-    btn.innerHTML = orig;
-    btn.style.background = '';
-    btn.style.boxShadow = '';
-    btn.disabled = false;
-  }, 3500);
+  setTimeout(()=>{btn.innerHTML=t;btn.style.background='';btn.disabled=false;},3000);
 }
 
-// ── NAV ACTIVE ──
-const navLinks = document.querySelectorAll('.nav-links a');
-const sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if(window.scrollY >= s.offsetTop - 120) current = s.id;
-  });
-  navLinks.forEach(a => {
-    const isActive = a.getAttribute('href') === '#' + current;
-    a.style.color = isActive ? 'var(--white)' : '';
-  });
+// ── NAV ACTIVE
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let c='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-110)c=s.id;});
+  navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+c?'var(--cyan)':'';});
 });
 </script>
 </body>
